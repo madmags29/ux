@@ -49,7 +49,7 @@ export default function BlogPage() {
     <div className="blog-page">
       <SEO
         title="UX Design &amp; AI Usability Blog | Rate My UX Insights"
-        description="Read 28+ practical guides on AI UX audits, Jakob Nielsen heuristics, 10 Laws of UX, Color Psychology, WCAG 2.2 accessibility, and conversion optimization."
+        description="Read 43+ practical guides on AI UX audits, Jakob Nielsen heuristics, 10 Laws of UX, Color Psychology, WCAG 2.2 accessibility, and conversion optimization."
         canonicalPath="/blog"
         keywords="UX Design Blog, AI UX Audits, Usability Research, Jakob Nielsen Heuristics, WCAG 2.2 Checklist, Conversion Rate Optimization, Mobile UX, Design Tokens"
         schema={BLOG_SCHEMA}

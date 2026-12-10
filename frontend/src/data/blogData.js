@@ -13,11 +13,825 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    "slug": "microcopy-ux-writing-that-lifts-conversions",
+    "title": "UX Microcopy That Converts: Writing Button Labels, Tooltips & Error States",
+    "excerpt": "How precise, anxiety-reducing microcopy on CTAs, forms, and checkout flows removes hesitation and increases SaaS signups by 20%+.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Majid Khan",
+      "role": "Head of Product & Design",
+      "avatar": "/authors/majid-khan.jpg"
+    },
+    "category": "Conversion & CRO",
+    "tags": [
+      "UX Writing",
+      "Microcopy",
+      "CRO",
+      "CTA Optimization",
+      "Copywriting"
+    ],
+    "quickAnswer": "High-converting UX microcopy replaces vague labels (\"Submit\", \"Continue\") with outcome-driven verbs (\"Get My Free UX Audit\") and adds reassurance right beside friction points (\"No credit card required · Cancel anytime\"), lifting signup completion by 18–26%.",
+    "faqs": [
+      {
+        "question": "What is the #1 rule for writing CTA button copy?",
+        "answer": "Start with a specific action verb paired with the user’s direct benefit (e.g. \"Start Free Audit\" instead of \"Submit\"). Users click when the next step is crystal clear."
+      },
+      {
+        "question": "Where should friction-reducing microcopy appear?",
+        "answer": "Place reassurance text within 16px directly below primary CTAs or sensitive form fields (like phone numbers or billing details) to neutralize hesitation at the exact moment of decision."
+      },
+      {
+        "question": "How should error message microcopy be written?",
+        "answer": "Explain what happened in plain human language, never blame the user, and provide an immediate one-step fix (e.g. \"Enter a valid work email like name@company.com\")."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Visual design draws attention, but microcopy closes the conversion. Every button label, placeholder, tooltip, and inline validation message acts as a silent conversation with your user."
+      },
+      {
+        "type": "heading",
+        "id": "outcome-ctas",
+        "title": "1. Outcome-Driven CTA Labels"
+      },
+      {
+        "type": "paragraph",
+        "text": "Generic labels like \"Submit\" or \"Next\" force users to guess what happens after clicking. Outcome-oriented labels state the exact value received, reducing cognitive friction under Hick’s Law."
+      },
+      {
+        "type": "callout",
+        "title": "Microcopy Upgrades That Work",
+        "points": [
+          "Replace \"Submit\" with \"Get My UX Score\".",
+          "Add \"Takes 30 seconds · No card needed\" below signup buttons.",
+          "Clarify password rules inline before the user hits Submit."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "empathetic-errors",
+        "title": "2. Empathetic Error & Empty States"
+      },
+      {
+        "type": "paragraph",
+        "text": "Never display raw technical error codes like \"ERR_403_INVALID_TOKEN\". Translate system failures into calm, actionable next steps."
+      }
+    ],
+    "date": "2026-12-10",
+    "id": "43"
+  },
+  {
+    "slug": "progressive-disclosure-patterns-for-complex-saas",
+    "title": "Progressive Disclosure in SaaS: Keeping Power Features Simple for New Users",
+    "excerpt": "Master staged onboarding, contextual drawers, and advanced toggles so complex B2B software stays approachable without sacrificing power-user speed.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Sarah Chen",
+      "role": "Principal UX Architect",
+      "avatar": "/authors/sarah-chen.jpg"
+    },
+    "category": "SaaS UX",
+    "tags": [
+      "Progressive Disclosure",
+      "SaaS UX",
+      "Cognitive Load",
+      "Information Architecture"
+    ],
+    "quickAnswer": "Progressive disclosure defers secondary controls, bulk filters, and expert settings until users request them—cutting initial screen cognitive load by 45% while preserving full power-user depth via contextual drawers and keyboard shortcuts.",
+    "faqs": [
+      {
+        "question": "What is progressive disclosure in UI design?",
+        "answer": "It is an interaction pattern that surfaces only essential options first and reveals advanced controls on demand (via tabs, accordions, or flyout panels)."
+      },
+      {
+        "question": "Does progressive disclosure hurt power users?",
+        "answer": "Not when paired with keyboard shortcuts (Cmd+K), saved filter presets, and persistent user preferences that remember expanded panels."
+      },
+      {
+        "question": "How many levels deep should progressive disclosure go?",
+        "answer": "Limit progressive disclosure to 2–3 clear levels so users never feel lost inside nested modals or hidden menus."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "B2B SaaS products fail when every configuration knob is exposed on the first screen. Progressive disclosure balances simplicity for newcomers with speed for experts."
+      },
+      {
+        "type": "heading",
+        "id": "staging-complexity",
+        "title": "1. Tiering Primary vs. Secondary Controls"
+      },
+      {
+        "type": "paragraph",
+        "text": "Following Tesler’s Law and Miller’s Law, keep primary workflows visible at the top level and move infrequent administrative controls into clearly labeled \"Advanced Options\" drawers."
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "Level 1: Core Action",
+            "description": "Show the 20% of controls used 80% of the time."
+          },
+          {
+            "title": "Level 2: Contextual Drawers",
+            "description": "Reveal filters, export options, and custom rules on click."
+          },
+          {
+            "title": "Level 3: Settings & API",
+            "description": "House global webhooks and team permissions in dedicated settings."
+          }
+        ]
+      }
+    ],
+    "date": "2026-12-07",
+    "id": "42"
+  },
+  {
+    "slug": "mobile-navigation-patterns-bottom-tabs-vs-drawers",
+    "title": "Mobile Navigation UX: Bottom Tab Bars vs. Hamburger Drawers in 2026",
+    "excerpt": "Why bottom tab bars outperform hidden hamburger menus by 38% in engagement—and when to combine both for large mobile apps.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Alex Rivera",
+      "role": "Lead Product Designer",
+      "avatar": "/authors/alex-rivera.jpg"
+    },
+    "category": "Mobile UX",
+    "tags": [
+      "Mobile UX",
+      "Navigation",
+      "Bottom Tab Bar",
+      "Fitts Law",
+      "Thumb Zone"
+    ],
+    "quickAnswer": "Bottom tab bars place 3–5 top-level destinations directly inside the natural thumb zone, lifting feature discoverability and session engagement by up to 38% compared to off-screen hamburger drawers.",
+    "faqs": [
+      {
+        "question": "How many items belong in a mobile bottom tab bar?",
+        "answer": "Limit bottom tab bars to 3–5 primary destinations with concise 1-word labels and clear active states."
+      },
+      {
+        "question": "When is a hamburger drawer still acceptable on mobile?",
+        "answer": "Use a \"More\" tab or drawer for secondary utilities like legal links, help docs, and infrequently visited account settings."
+      },
+      {
+        "question": "What is the minimum touch target height for mobile nav tabs?",
+        "answer": "Aim for at least 48×48px (and minimum 24×24px per WCAG 2.2 SC 2.5.8) with generous horizontal spacing."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Out of sight means out of mind on mobile screens. Hidden hamburger menus force extra taps and hide core product value."
+      },
+      {
+        "type": "heading",
+        "id": "thumb-zone-ergonomics",
+        "title": "1. Designing for One-Handed Thumb Reach"
+      },
+      {
+        "type": "paragraph",
+        "text": "Under Fitts’s Law, bottom-anchored tabs minimize travel distance for the thumb on 6.1–6.8 inch smartphones, making navigation effortless."
+      },
+      {
+        "type": "callout",
+        "title": "Mobile Tab Bar Rules",
+        "points": [
+          "Never exceed 5 bottom tabs.",
+          "Always pair icons with short 1-word labels.",
+          "Keep active tab state unmistakable using color + filled icon."
+        ]
+      }
+    ],
+    "date": "2026-12-04",
+    "id": "41"
+  },
+  {
+    "slug": "wcag-2-2-focus-indicators-keyboard-navigation-guide",
+    "title": "Keyboard Navigation & WCAG 2.2 Focus Appearance: A Designer’s Blueprint",
+    "excerpt": "How to design crisp, unmistakable focus rings and logical tab order that satisfy WCAG 2.2 Focus Not Obscured and Focus Appearance criteria.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Elena Rostova",
+      "role": "Accessibility Specialist",
+      "avatar": "/authors/elena-rostova.jpg"
+    },
+    "category": "Accessibility & WCAG",
+    "tags": [
+      "WCAG 2.2",
+      "Keyboard Navigation",
+      "Focus Ring",
+      "Accessibility",
+      "Inclusive Design"
+    ],
+    "quickAnswer": "WCAG 2.2 requires that keyboard-focused elements are never hidden behind sticky headers (SC 2.4.11 Focus Not Obscured) and display high-contrast focus indicators (at least 2px perimeter with 3:1 contrast against adjacent colors).",
+    "faqs": [
+      {
+        "question": "Why should designers never use outline: none without a replacement?",
+        "answer": "Removing focus outlines leaves keyboard-only and screen-reader users completely blind to where they are on the page."
+      },
+      {
+        "question": "What does WCAG 2.2 Focus Not Obscured mean?",
+        "answer": "Sticky navbars, cookie banners, or chat widgets must never cover the currently focused button or link when a user tabs through the page."
+      },
+      {
+        "question": "How do you style focus rings that look great in both dark and light mode?",
+        "answer": "Use :focus-visible with a 2px solid high-contrast ring and a 2px offset so mouse clicks stay clean while keyboard navigation stays crystal clear."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Millions of users rely on keyboards, switch devices, and screen readers. Accessible focus states are both a legal requirement under WCAG 2.2 and a hallmark of craft."
+      },
+      {
+        "type": "heading",
+        "id": "focus-not-obscured",
+        "title": "1. Preventing Sticky Header Overlap"
+      },
+      {
+        "type": "paragraph",
+        "text": "Add scroll-margin-top equal to your sticky navbar height on all focusable anchors and headings so tabbed elements always scroll cleanly into view."
+      },
+      {
+        "type": "callout",
+        "title": "WCAG 2.2 Focus Checklist",
+        "points": [
+          "Use :focus-visible instead of removing outlines globally.",
+          "Ensure 3:1 contrast for focus ring borders.",
+          "Verify logical top-to-bottom, left-to-right Tab order."
+        ]
+      }
+    ],
+    "date": "2026-12-01",
+    "id": "40"
+  },
+  {
+    "slug": "visual-hierarchy-f-pattern-vs-z-pattern-layouts",
+    "title": "Visual Hierarchy Mastery: F-Pattern vs. Z-Pattern Scanning in Web Design",
+    "excerpt": "Learn how eye-tracking science dictates where users look first—and how to align hero headlines, imagery, and CTAs with natural reading paths.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Majid Khan",
+      "role": "Head of Product & Design",
+      "avatar": "/authors/majid-khan.jpg"
+    },
+    "category": "Interaction Design",
+    "tags": [
+      "Visual Hierarchy",
+      "F-Pattern",
+      "Z-Pattern",
+      "Eye Tracking",
+      "Landing Page UX"
+    ],
+    "quickAnswer": "Use Z-Pattern layouts for sparse marketing hero sections (logo -> nav -> center value prop -> primary CTA) and F-Pattern layouts for text-heavy blogs, search results, and SaaS dashboards where users scan left-aligned headings.",
+    "faqs": [
+      {
+        "question": "What is the F-Pattern in UX?",
+        "answer": "Eye-tracking studies show users scan content-heavy pages in two horizontal stripes across the top followed by a vertical scan down the left edge."
+      },
+      {
+        "question": "When should I use a Z-Pattern layout?",
+        "answer": "Z-Pattern works best on clean landing pages and hero sections with minimal text and one clear conversion CTA at the bottom right or center."
+      },
+      {
+        "question": "How do size and contrast establish visual hierarchy?",
+        "answer": "A 2.5x+ scale ratio between H1 and body text, paired with whitespace and a single accent CTA, guides the eye without forcing effort."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Users do not read web pages word-for-word—they scan them in predictable ocular patterns. Aligning your layout with how the human eye moves instantly improves comprehension."
+      },
+      {
+        "type": "heading",
+        "id": "choosing-pattern",
+        "title": "1. Matching Layout Pattern to Page Intent"
+      },
+      {
+        "type": "paragraph",
+        "text": "Marketing pages sell an outcome quickly (Z-Pattern), whereas documentation, blogs, and dashboards support rapid scanning of headings and metrics (F-Pattern)."
+      }
+    ],
+    "date": "2026-11-28",
+    "id": "39"
+  },
+  {
+    "slug": "designing-trust-signals-for-fintech-and-saas-checkouts",
+    "title": "Designing High-Trust FinTech & SaaS Interfaces: Security Cues Without Clutter",
+    "excerpt": "How subtle verification badges, transparent fee breakdowns, and calm typography build user confidence during sensitive payment and onboarding steps.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Sarah Chen",
+      "role": "Principal UX Architect",
+      "avatar": "/authors/sarah-chen.jpg"
+    },
+    "category": "Conversion & CRO",
+    "tags": [
+      "FinTech UX",
+      "Trust Signals",
+      "Checkout UX",
+      "Color Psychology",
+      "CRO"
+    ],
+    "quickAnswer": "High-trust FinTech and SaaS UIs combine calm blue/slate color psychology, upfront fee transparency, clear SSL/partner disclosures, and instant confirmation feedback—reducing payment abandonment by up to 24%.",
+    "faqs": [
+      {
+        "question": "What makes a checkout page feel untrustworthy?",
+        "answer": "Hidden fees revealed at the final step, inconsistent brand styling, missing privacy links, and sudden redirects without context."
+      },
+      {
+        "question": "Do security badges still increase conversions?",
+        "answer": "Clean, modern lock icons and recognized payment partner logos (Stripe, Apple Pay, Google) lift trust—while dated, spammy 1990s-style badges hurt credibility."
+      },
+      {
+        "question": "How does OAuth messaging affect user trust?",
+        "answer": "Always explain clearly if third-party sign-in displays a parent organization name so users never feel surprised on the consent screen."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Trust is fragile online. One unexpected fee or confusing redirect can abandon an entire purchase flow."
+      },
+      {
+        "type": "heading",
+        "id": "transparency-first",
+        "title": "1. Radical Pricing & Flow Transparency"
+      },
+      {
+        "type": "paragraph",
+        "text": "Show total cost, renewal terms, and privacy assurances inline right next to the payment CTA."
+      }
+    ],
+    "date": "2026-11-25",
+    "id": "38"
+  },
+  {
+    "slug": "ai-ux-benchmarks-scoring-your-product-against-top-saas",
+    "title": "UX Benchmarking with Vision AI: How Does Your Product Score Against Top SaaS?",
+    "excerpt": "Learn how to baseline your product’s 11-dimension usability score, track improvements across releases, and prove UX ROI to stakeholders.",
+    "readTime": "9 min read",
+    "author": {
+      "name": "Majid Khan",
+      "role": "Head of Product & Design",
+      "avatar": "/authors/majid-khan.jpg"
+    },
+    "category": "AI & UX",
+    "tags": [
+      "UX Benchmarking",
+      "Vision AI",
+      "UX Metrics",
+      "Product Management"
+    ],
+    "quickAnswer": "Consistent UX benchmarking scores every release across the same 11 dimensions, Nielsen heuristics, and Laws of UX—helping product teams catch regressions before launch and demonstrate measurable quality gains to executives.",
+    "faqs": [
+      {
+        "question": "What is a good overall UX score on Rate My UX?",
+        "answer": "Scores of 80+ indicate strong, production-grade usability; 65–79 signals solid foundations with targeted conversion opportunities; below 60 highlights critical friction."
+      },
+      {
+        "question": "How often should teams run UX benchmarks?",
+        "answer": "Run an automated Vision AI audit on every major Figma milestone and prior to every production release."
+      },
+      {
+        "question": "Can I export benchmark reports for leadership?",
+        "answer": "Yes, Rate My UX generates executive PDF audit reports with scores, heuristics, Laws of UX, and prioritized effort-vs-impact roadmaps."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "What gets measured gets improved. Yet most design teams lack an objective baseline score for usability across releases."
+      },
+      {
+        "type": "heading",
+        "id": "baseline-workflow",
+        "title": "1. Establishing a Pre-Release UX Gate"
+      },
+      {
+        "type": "paragraph",
+        "text": "By auditing staging URLs or Figma frames before code freeze, teams resolve contrast, spacing, and CTA hierarchy bugs in minutes instead of weeks."
+      }
+    ],
+    "date": "2026-11-22",
+    "id": "37"
+  },
+  {
+    "slug": "skeleton-loaders-vs-spinners-perceived-performance-ux",
+    "title": "Skeleton Screens vs. Spinners: Engineering Perceived Performance in React Apps",
+    "excerpt": "Why skeleton placeholders make apps feel 30% faster than generic spinning circles—and how to prevent Cumulative Layout Shift (CLS).",
+    "readTime": "6 min read",
+    "author": {
+      "name": "Alex Rivera",
+      "role": "Lead Product Designer",
+      "avatar": "/authors/alex-rivera.jpg"
+    },
+    "category": "Interaction Design",
+    "tags": [
+      "Perceived Performance",
+      "Skeleton Loaders",
+      "CLS",
+      "React UX",
+      "Core Web Vitals"
+    ],
+    "quickAnswer": "Skeleton screens mirror the exact dimensions of incoming content, keeping Cumulative Layout Shift (CLS) near 0.00 and making wait times feel up to 30% shorter than centered loading spinners.",
+    "faqs": [
+      {
+        "question": "When should I use a skeleton screen instead of a spinner?",
+        "answer": "Use skeletons for full-page loads, dashboards, and card lists; use inline spinners only for small button submit states (1–2 seconds)."
+      },
+      {
+        "question": "How do skeletons improve Core Web Vitals?",
+        "answer": "Reserving exact card heights during async data fetching prevents content from jumping downward, protecting your CLS score."
+      },
+      {
+        "question": "Should skeleton placeholders pulse or shimmer?",
+        "answer": "A subtle, low-contrast left-to-right shimmer signals active progress without distracting users or triggering motion sensitivity."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Users perceive a 2-second wait with a layout-matched skeleton as significantly faster than a 2-second wait staring at a blank screen with a spinner."
+      },
+      {
+        "type": "heading",
+        "id": "cls-protection",
+        "title": "1. Matching Placeholder Geometry to Final Cards"
+      },
+      {
+        "type": "paragraph",
+        "text": "Match avatar circles, title line heights, and action button widths so the transition from loading to loaded feels seamless."
+      }
+    ],
+    "date": "2026-11-19",
+    "id": "36"
+  },
+  {
+    "slug": "typography-pairing-and-readability-for-web-apps",
+    "title": "UI Typography Rules: Line Length, Hierarchy & Font Pairing for Web Apps",
+    "excerpt": "Practical rules for optimal 60-character line lengths, 1.5–1.65 line-height ratios, and pairing display headings with crisp UI body fonts.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Elena Rostova",
+      "role": "Accessibility Specialist",
+      "avatar": "/authors/elena-rostova.jpg"
+    },
+    "category": "Design Systems",
+    "tags": [
+      "Typography",
+      "Readability",
+      "Font Pairing",
+      "Design Systems",
+      "WCAG"
+    ],
+    "quickAnswer": "For effortless reading, constrain prose line lengths to 55–75 characters (max-width: 65ch), set body copy to at least 16px with 1.5–1.65 line-height, and pair a geometric heading font (like Space Grotesk) with a neutral sans body (like Inter).",
+    "faqs": [
+      {
+        "question": "What is the ideal body font size for web apps?",
+        "answer": "Use 16px (1rem) for body copy and articles, and never drop essential UI labels below 12–13px."
+      },
+      {
+        "question": "Why is 65ch the golden rule for article width?",
+        "answer": "Lines wider than 80 characters cause eye fatigue when tracking back to the start of the next line; lines shorter than 45 characters break reading rhythm."
+      },
+      {
+        "question": "How do font loading strategies affect SEO and LCP?",
+        "answer": "Loading Google Fonts non-blocking with display=swap ensures text renders immediately without stalling First Contentful Paint."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Over 80% of any web interface is typography. Fixing spacing, contrast, and line measure immediately elevates perceived product quality."
+      },
+      {
+        "type": "heading",
+        "id": "measure-and-rhythm",
+        "title": "1. Measure, Leading & Vertical Rhythm"
+      },
+      {
+        "type": "paragraph",
+        "text": "Headings need tighter line-height (1.15–1.25) and negative letter-spacing, while body paragraphs breathe at 1.55–1.75."
+      }
+    ],
+    "date": "2026-11-16",
+    "id": "35"
+  },
+  {
+    "slug": "search-ux-autocomplete-zero-results-and-faceted-filters",
+    "title": "Enterprise Search UX: Autocomplete, Instant Filters & Zero-Result Recovery",
+    "excerpt": "How to design search bars that guide users to answers in milliseconds—and turn dead-end zero-result pages into conversions.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Sarah Chen",
+      "role": "Principal UX Architect",
+      "avatar": "/authors/sarah-chen.jpg"
+    },
+    "category": "Research & IA",
+    "tags": [
+      "Search UX",
+      "Information Architecture",
+      "Filters",
+      "Zero Results",
+      "SaaS UX"
+    ],
+    "quickAnswer": "High-performing search UX combines Cmd+K keyboard activation, typo-tolerant instant suggestions, visible active filter chips with one-click \"Clear All\", and popular fallback recommendations on zero-result screens.",
+    "faqs": [
+      {
+        "question": "Why should active search filters be shown as removable chips?",
+        "answer": "Visible filter chips enforce Recognition Over Recall (Nielsen Heuristic #6) so users always see why results are narrowed and can remove constraints in one click."
+      },
+      {
+        "question": "What should appear on a zero-search-results page?",
+        "answer": "Never show a blank dead end. Offer spelling corrections, a \"Reset Filters\" button, and top trending items or categories."
+      },
+      {
+        "question": "Should search run live on keystroke or on Enter?",
+        "answer": "Live filtering works great for local lists (<500 items), while debounced (250ms) autocomplete dropdowns work best for large catalogs."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Users who use site search convert at 2–3x the rate of casual browsers—yet search is often the most neglected component in SaaS dashboards."
+      },
+      {
+        "type": "heading",
+        "id": "search-architecture",
+        "title": "1. Designing Predictable Search & Filter Flows"
+      },
+      {
+        "type": "paragraph",
+        "text": "Always include a clear \"✕\" reset button inside the search input and show result counts (\"Showing 1–10 of 42\") immediately."
+      }
+    ],
+    "date": "2026-11-13",
+    "id": "34"
+  },
+  {
+    "slug": "pagination-vs-infinite-scroll-vs-load-more-ux",
+    "title": "Pagination vs. Infinite Scroll vs. Load More: Choosing the Right Pattern",
+    "excerpt": "Why admin tables and SaaS dashboards thrive on numbered pagination while social feeds rely on infinite scroll—backed by usability data.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Alex Rivera",
+      "role": "Lead Product Designer",
+      "avatar": "/authors/alex-rivera.jpg"
+    },
+    "category": "SaaS UX",
+    "tags": [
+      "Pagination",
+      "Data Tables",
+      "Admin Dashboard",
+      "Infinite Scroll",
+      "SaaS UX"
+    ],
+    "quickAnswer": "Use numbered pagination with page-size selectors (10/25/50) for admin dashboards, data tables, and search results where users need to jump, compare, and bookmark items; reserve infinite scroll strictly for discovery feeds.",
+    "faqs": [
+      {
+        "question": "Why does infinite scroll fail in admin dashboards?",
+        "answer": "Users lose their place when navigating back from inspecting a record, cannot reach the page footer, and cannot reference \"page 3, row 4\"."
+      },
+      {
+        "question": "What controls belong in a pagination bar?",
+        "answer": "Include \"Showing X–Y of Z\", a rows-per-page dropdown (10/25/50), Previous/Next buttons, and clickable page numbers."
+      },
+      {
+        "question": "When is a \"Load More\" button better than pagination?",
+        "answer": "In eCommerce category grids on mobile, a \"Load More (showing 24 of 120)\" button preserves scroll context without hiding the footer."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Choosing the wrong list pattern frustrates power users and breaks footer accessibility."
+      },
+      {
+        "type": "heading",
+        "id": "dashboard-pagination",
+        "title": "1. Why Data Tables Need Deterministic Pagination"
+      },
+      {
+        "type": "paragraph",
+        "text": "Numbered pagination gives administrators complete control, fast API payloads, and predictable row indexing."
+      }
+    ],
+    "date": "2026-11-10",
+    "id": "33"
+  },
+  {
+    "slug": "dark-mode-and-light-mode-parity-css-tokens",
+    "title": "Dual-Theme UX Architecture: Achieving Perfect Light & Dark Mode Contrast",
+    "excerpt": "How to avoid invisible headings and broken modal contrast when supporting both Light and Dark themes using semantic CSS custom properties.",
+    "readTime": "7 min read",
+    "author": {
+      "name": "Elena Rostova",
+      "role": "Accessibility Specialist",
+      "avatar": "/authors/elena-rostova.jpg"
+    },
+    "category": "Design Systems",
+    "tags": [
+      "Dark Mode",
+      "Light Mode",
+      "CSS Variables",
+      "Contrast",
+      "Design Tokens"
+    ],
+    "quickAnswer": "Prevent Light/Dark mode contrast bugs by never mixing hardcoded dark modal backgrounds with global theme-reactive text variables—instead scope semantic tokens (--surface-card, --text-primary) consistently per [data-theme].",
+    "faqs": [
+      {
+        "question": "What causes invisible text in Light Mode modals?",
+        "answer": "Hardcoding a dark modal background while letting headings inherit global --text-primary (which turns dark slate in Light Mode) creates black-on-black text."
+      },
+      {
+        "question": "Should Light and Dark modes share the exact same accent colors?",
+        "answer": "No. Bright cyan (#00f0ff) pops on dark navy but fails contrast on white; shift Light Mode accents to deeper blue (#2563eb) or violet (#6c5ce7)."
+      },
+      {
+        "question": "Where should user theme preference be stored?",
+        "answer": "Persist theme state in localStorage and apply data-theme before first paint to prevent white-flash flicker."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Supporting both Light and Dark modes is standard in modern SaaS, yet subtle CSS specificity leaks often break modals and inputs."
+      },
+      {
+        "type": "heading",
+        "id": "token-scoping",
+        "title": "1. Semantic Surface & Text Pairing"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every surface token must be paired with an explicit foreground token so theme switches preserve 4.5:1+ contrast everywhere."
+      }
+    ],
+    "date": "2026-11-07",
+    "id": "32"
+  },
+  {
+    "slug": "responsive-grid-layouts-and-mobile-breakpoints-2026",
+    "title": "Modern Responsive CSS Grids: Fluid Layouts Without Breakpoint Spaghetti",
+    "excerpt": "Using CSS Grid repeat(auto-fit, minmax()) and clamp() typography to build adaptive SaaS layouts that scale from 320px phones to 4K monitors.",
+    "readTime": "6 min read",
+    "author": {
+      "name": "Alex Rivera",
+      "role": "Lead Product Designer",
+      "avatar": "/authors/alex-rivera.jpg"
+    },
+    "category": "Mobile UX",
+    "tags": [
+      "Responsive Design",
+      "CSS Grid",
+      "Mobile UX",
+      "Layout Architecture"
+    ],
+    "quickAnswer": "Replacing rigid pixel breakpoints with CSS Grid auto-fit/minmax(280px, 1fr) and fluid clamp() spacing eliminates horizontal overflow and halves responsive maintenance CSS.",
+    "faqs": [
+      {
+        "question": "What is the #1 cause of mobile horizontal scroll bugs?",
+        "answer": "Fixed min-width values exceeding 320px or uncontained wide tables without overflow-x: auto wrappers."
+      },
+      {
+        "question": "How do you make data tables usable on mobile?",
+        "answer": "Wrap tables in overflow-x: auto containers with clear horizontal scroll affordances and nowrap action columns."
+      },
+      {
+        "question": "What viewport widths should every UX audit test?",
+        "answer": "Verify 375px (mobile), 768px (tablet), 1280px (laptop), and 1440px+ (desktop)."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Modern devices span dozens of aspect ratios. Fluid grids adapt naturally instead of snapping awkwardly at arbitrary pixel widths."
+      },
+      {
+        "type": "heading",
+        "id": "intrinsic-grids",
+        "title": "1. Intrinsic CSS Grid Patterns"
+      },
+      {
+        "type": "paragraph",
+        "text": "Using minmax(min(100%, 280px), 1fr) guarantees cards never overflow small mobile viewports."
+      }
+    ],
+    "date": "2026-11-04",
+    "id": "31"
+  },
+  {
+    "slug": "user-onboarding-checklists-and-aha-moments",
+    "title": "Reducing Time-to-Value: Designing SaaS Onboarding That Activates Users",
+    "excerpt": "How interactive 3-step checklists, sample data templates, and frictionless guest-to-user flows double day-1 product activation.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Sarah Chen",
+      "role": "Principal UX Architect",
+      "avatar": "/authors/sarah-chen.jpg"
+    },
+    "category": "SaaS UX",
+    "tags": [
+      "User Onboarding",
+      "Activation",
+      "SaaS UX",
+      "Time to Value",
+      "Peak-End Rule"
+    ],
+    "quickAnswer": "Accelerate Time-to-Value (TTV) by letting users experience the core product value within 60 seconds, saving their progress automatically upon sign-in, and avoiding multi-step modal tours.",
+    "faqs": [
+      {
+        "question": "Why should products preserve guest work after sign-in?",
+        "answer": "If a user runs an evaluation or builds a draft and then signs in, losing their work destroys trust. Always persist post-auth state into their account history."
+      },
+      {
+        "question": "How many steps should an onboarding checklist have?",
+        "answer": "Keep checklists to 3–5 concrete actions with step 1 pre-completed (Endowed Progress Effect)."
+      },
+      {
+        "question": "What is Time-to-Value (TTV)?",
+        "answer": "The elapsed time between a user landing on your product and experiencing their first meaningful outcome."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "The gap between signup and first value is where most SaaS products lose 60% of new users."
+      },
+      {
+        "type": "heading",
+        "id": "seamless-auth-handoff",
+        "title": "1. Zero-Loss Authentication Handoffs"
+      },
+      {
+        "type": "paragraph",
+        "text": "Never drop user input or completed results when prompting for login; capture the fresh auth token and save the record immediately."
+      }
+    ],
+    "date": "2026-11-01",
+    "id": "30"
+  },
+  {
+    "slug": "heuristic-evaluation-vs-usability-testing-when-to-use-each",
+    "title": "Heuristic Evaluation vs. User Testing: Building a Complete UX Research Stack",
+    "excerpt": "When to deploy fast automated heuristic & UX Law audits vs. moderated user interviews—and how to combine both on a lean budget.",
+    "readTime": "8 min read",
+    "author": {
+      "name": "Majid Khan",
+      "role": "Head of Product & Design",
+      "avatar": "/authors/majid-khan.jpg"
+    },
+    "category": "Research & IA",
+    "tags": [
+      "Heuristic Evaluation",
+      "Usability Testing",
+      "UX Research",
+      "AI UX Audit"
+    ],
+    "quickAnswer": "Run automated heuristic and Laws of UX audits before launch to eliminate 70%+ of obvious UI, contrast, and hierarchy defects in seconds—then reserve human usability testing for validating complex domain workflows.",
+    "faqs": [
+      {
+        "question": "Which comes first: heuristic audit or user testing?",
+        "answer": "Always run a heuristic and AI UX Law audit first so real human test participants do not waste time stumbling over basic contrast, broken labels, or layout bugs."
+      },
+      {
+        "question": "How fast is an AI heuristic evaluation compared to manual?",
+        "answer": "Manual heuristic audits take 3–5 days; Vision AI platforms like Rate My UX complete 11-dimension, Nielsen, and Laws of UX audits in under 60 seconds."
+      },
+      {
+        "question": "Where can teams get expert help implementing research findings?",
+        "answer": "You can use Rate My UX’s prioritized roadmap internally or partner with Dev Designs (devdesigns.net) for end-to-end UX execution."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Lean product teams cannot afford multi-week research bottlenecks on every sprint. Combining instant AI heuristic audits with targeted human testing delivers maximum signal at minimal cost."
+      },
+      {
+        "type": "heading",
+        "id": "layered-ux-stack",
+        "title": "1. The Two-Layer UX Validation Workflow"
+      },
+      {
+        "type": "paragraph",
+        "text": "Catch structural, accessibility, and cognitive law defects automatically with Vision AI, then validate novel product concepts with 5 target users."
+      }
+    ],
+    "date": "2026-10-29",
+    "id": "29"
+  },
+  {
     "id": "28",
     "slug": "color-psychology-in-ui-ux-design-trust-and-conversions",
     "title": "Color Psychology in UI/UX Design: How Palettes Shape Trust, Mood & CTA Clicks",
     "excerpt": "Discover how strategic color psychology, brand mood alignment, and semantic CTA contrast directly influence user trust, perceived usability, and conversion rates.",
-    "date": "2026-12-10",
+    "date": "2026-10-26",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -131,7 +945,7 @@ const BLOG_POSTS = [
     "slug": "10-laws-of-ux-explained-hicks-fitts-jakobs-law",
     "title": "10 Laws of UX Explained: How Hick’s, Fitts’s, and Jakob’s Laws Drive Conversions",
     "excerpt": "A practical engineering guide to the 10 foundational Laws of UX—and how applying cognitive psychology principles eliminates friction across web and mobile apps.",
-    "date": "2026-12-06",
+    "date": "2026-10-23",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -221,7 +1035,7 @@ const BLOG_POSTS = [
     "slug": "ai-agentic-ux-designing-interfaces-for-autonomous-llms",
     "title": "Designing for Agentic AI: UX Patterns for Autonomous Agents & Copilots",
     "excerpt": "Explore cutting-edge design patterns for agentic workflows: ambient reasoning indicators, human-in-the-loop checkpoint gates, confidence thresholds, and undoable state machines.",
-    "date": "2026-12-01",
+    "date": "2026-10-20",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -324,7 +1138,7 @@ const BLOG_POSTS = [
     "slug": "enterprise-data-table-ux-dense-information-patterns",
     "title": "Enterprise Data Table UX: Designing High-Density Grids for Power Users",
     "excerpt": "Master the interaction design of enterprise data grids: column pinning, inline cell editing, multi-sort logic, virtualized DOM scrolling, and contextual batch action bars.",
-    "date": "2026-11-26",
+    "date": "2026-10-17",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -433,7 +1247,7 @@ const BLOG_POSTS = [
     "slug": "empty-states-and-error-boundaries-ux-best-practices",
     "title": "Zero-Data & Error States: Designing Resilient Empty States That Convert",
     "excerpt": "Turn dead ends into activation engines. How to design first-use empty states, zero-search fallbacks, permission gates, and empathetic React error boundaries.",
-    "date": "2026-11-21",
+    "date": "2026-10-14",
     "readTime": "8 min read",
     "author": {
       "name": "Alex Rivera",
@@ -512,7 +1326,7 @@ const BLOG_POSTS = [
     "slug": "how-to-conduct-ai-ux-audit-in-2026",
     "title": "How to Conduct an AI-Powered UX Audit in 2026: Complete Step-by-Step Guide",
     "excerpt": "Discover how modern product teams use multimodal neural Vision AI models to audit usability, catch Jakob Nielsen heuristic violations, and accelerate redesign cycles by 10x.",
-    "date": "2026-11-16",
+    "date": "2026-10-11",
     "readTime": "8 min read",
     "author": {
       "name": "Majid Khan",
@@ -656,7 +1470,7 @@ const BLOG_POSTS = [
     "slug": "pricing-page-ux-psychology-decoy-effect-anchoring",
     "title": "Pricing Page UX Psychology: Decoy Effect, Anchoring, and Annual Toggles",
     "excerpt": "The behavioral economics of high-converting SaaS pricing tables: framing effects, cognitive heuristics, decoy tiers, feature comparison tables, and frictionless checkout CTAs.",
-    "date": "2026-11-11",
+    "date": "2026-10-08",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -753,7 +1567,7 @@ const BLOG_POSTS = [
     "slug": "jakob-nielsen-10-heuristics-modern-web-examples",
     "title": "Jakob Nielsen’s 10 Usability Heuristics: Practical 2026 Examples & Checklists",
     "excerpt": "A comprehensive, modernized breakdown of the 10 golden rules of interaction design with real-world SaaS, AI, and mobile app implementations.",
-    "date": "2026-11-06",
+    "date": "2026-10-05",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -894,7 +1708,7 @@ const BLOG_POSTS = [
     "slug": "multimodal-ux-design-voice-haptics-vision",
     "title": "Multimodal UX Design: Integrating Voice, Haptics, and Vision AI",
     "excerpt": "How to architect seamless sensory interaction loops across speech recognition, physical device haptics, spatial computing, and camera-first computer vision.",
-    "date": "2026-11-01",
+    "date": "2026-10-02",
     "readTime": "8 min read",
     "author": {
       "name": "Alex Rivera",
@@ -962,7 +1776,7 @@ const BLOG_POSTS = [
     "slug": "wcag-2-2-accessibility-checklist-for-designers",
     "title": "The Ultimate WCAG 2.2 Accessibility Checklist for UX/UI Designers",
     "excerpt": "Step-by-step guide to achieving Level AA compliance under WCAG 2.2, covering focus appearance, target sizes, color contrast, and cognitive accessibility.",
-    "date": "2026-10-27",
+    "date": "2026-09-29",
     "readTime": "7 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1045,7 +1859,7 @@ const BLOG_POSTS = [
     "slug": "apca-vs-wcag2-accessible-perceptual-contrast-algorithms",
     "title": "APCA vs WCAG 2 Contrast: The Future of Accessible Color Systems",
     "excerpt": "Deep dive into the Advanced Perceptual Contrast Algorithm (APCA): why the 4.5:1 ratio fails in dark mode, spatial frequency calculations, and migrating design tokens to WCAG 3 standards.",
-    "date": "2026-10-22",
+    "date": "2026-09-26",
     "readTime": "9 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1150,7 +1964,7 @@ const BLOG_POSTS = [
     "slug": "cro-ux-heuristics-boosting-saas-conversions",
     "title": "12 High-Impact CRO UX Tweaks That Boost SaaS Conversion Rates by 40%",
     "excerpt": "Practical conversion rate optimization heuristics that eliminate checkout friction, clarify value propositions, and turn visitors into paying customers.",
-    "date": "2026-10-17",
+    "date": "2026-09-23",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1232,7 +2046,7 @@ const BLOG_POSTS = [
     "slug": "product-gamification-ux-retention-progress-mechanics",
     "title": "Product Gamification UX: Ethical Retention Loops and Progress Mechanics",
     "excerpt": "How to utilize behavioral psychology, the Zeigarnik effect, and milestone celebrations to build sticky SaaS experiences without relying on toxic dark patterns.",
-    "date": "2026-10-12",
+    "date": "2026-09-20",
     "readTime": "8 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1307,7 +2121,7 @@ const BLOG_POSTS = [
     "slug": "mobile-ux-design-thumb-zone-ergonomics",
     "title": "Mobile UX Architecture: Mastering the Thumb Zone & Touch Target Ergonomics",
     "excerpt": "How to design mobile web applications and native apps tailored for one-handed thumb interaction and natural physical ergonomics.",
-    "date": "2026-10-07",
+    "date": "2026-09-17",
     "readTime": "6 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1378,7 +2192,7 @@ const BLOG_POSTS = [
     "slug": "ai-in-ux-design-vision-models-vs-manual-audits",
     "title": "Vision AI vs Manual UX Audits: Accuracy, Speed, and Cost Benchmark",
     "excerpt": "An in-depth empirical comparison of AI vision design auditing tools against senior human UX consultants across 50 production websites.",
-    "date": "2026-10-02",
+    "date": "2026-09-14",
     "readTime": "8 min read",
     "author": {
       "name": "Majid Khan",
@@ -1465,7 +2279,7 @@ const BLOG_POSTS = [
     "slug": "mobile-gesture-navigation-swipe-physics-ux",
     "title": "Mobile Gesture Architecture: Swipe Physics, Rubber-Banding, and Edge Triggers",
     "excerpt": "Architecting tactile mobile gestures: momentum curves, velocity-based sheet snapping, collision prevention with OS edge navigations, and haptic feedback maps.",
-    "date": "2026-09-27",
+    "date": "2026-09-11",
     "readTime": "9 min read",
     "author": {
       "name": "Alex Rivera",
@@ -1533,7 +2347,7 @@ const BLOG_POSTS = [
     "slug": "figma-to-production-ux-qa-handshake",
     "title": "Figma to Code: Preventing UX Degradation During Engineering Handoff",
     "excerpt": "Best practices for design systems, token synchronization, and automated QA audits to ensure production code matches the intended Figma experience.",
-    "date": "2026-09-22",
+    "date": "2026-09-08",
     "readTime": "7 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1595,7 +2409,7 @@ const BLOG_POSTS = [
     "slug": "how-many-users-usability-testing-math-nielsen",
     "title": "How Many Users Do You Really Need for Usability Testing? The Math Behind 5 Users",
     "excerpt": "Deconstructing Jakob Nielsen and Tom Landauer’s Poisson discovery curve: why 5 users catch 85% of usability bugs, diminishing returns, and testing multi-persona products.",
-    "date": "2026-09-17",
+    "date": "2026-09-05",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1668,7 +2482,7 @@ const BLOG_POSTS = [
     "slug": "cognitive-load-in-saas-dashboard-design",
     "title": "Minimizing Cognitive Load: How to Design High-Density SaaS Dashboards",
     "excerpt": "Architecting complex data visualizations, metric tables, and filtering systems without overwhelming B2B power users.",
-    "date": "2026-09-12",
+    "date": "2026-09-02",
     "readTime": "8 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1730,7 +2544,7 @@ const BLOG_POSTS = [
     "slug": "checkout-ux-teardown-ecommerce-cart-abandonment",
     "title": "Ecommerce Checkout UX Teardown: 7 Friction Points Killing Your Cart Conversions",
     "excerpt": "Analysis of high-abandonment checkout funnels and how top brands like Shopify, Stripe, and Apple eliminate friction to achieve 85%+ completion rates.",
-    "date": "2026-09-07",
+    "date": "2026-08-30",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1792,7 +2606,7 @@ const BLOG_POSTS = [
     "slug": "design-system-governance-versioning-token-deprecation",
     "title": "Design System Governance: Versioning, Token Deprecation, and Multi-Brand Scaling",
     "excerpt": "Architecting design system longevity: 3-tier token hierarchies (Global, Semantic, Component), automated deprecation linters, breaking change workflows, and cross-functional design councils.",
-    "date": "2026-09-02",
+    "date": "2026-08-27",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1877,7 +2691,7 @@ const BLOG_POSTS = [
     "slug": "color-contrast-and-dark-mode-ux-rules",
     "title": "Dark Mode UX Design: Contrast Ratios, Halation Prevention, and OLED Best Practices",
     "excerpt": "How to build high-end dark interfaces that reduce eye strain, conserve mobile battery life, and comply with WCAG accessibility guidelines.",
-    "date": "2026-08-28",
+    "date": "2026-08-24",
     "readTime": "6 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1939,7 +2753,7 @@ const BLOG_POSTS = [
     "slug": "micro-interactions-and-feedback-loops-guide",
     "title": "The Psychology of Micro-Interactions: Enhancing Perceived Performance & Delight",
     "excerpt": "How subtle animations, button states, and sound cues reduce perceived latency and guide users through complex flows.",
-    "date": "2026-08-23",
+    "date": "2026-08-21",
     "readTime": "7 min read",
     "author": {
       "name": "Sarah Chen",
@@ -2042,7 +2856,7 @@ const BLOG_POSTS = [
     "slug": "information-architecture-card-sorting-tree-testing",
     "title": "Information Architecture 101: How to Organize Complex Navigation with Tree Testing",
     "excerpt": "A practical guide to structuring intuitive sitemaps, nested menus, and product categories using quantitative card sorting and tree testing.",
-    "date": "2026-08-13",
+    "date": "2026-08-15",
     "readTime": "7 min read",
     "author": {
       "name": "Sarah Chen",
@@ -2094,7 +2908,7 @@ const BLOG_POSTS = [
     "slug": "design-system-tokens-spacing-typography-scale",
     "title": "Design Token Foundations: Building an 8pt Spacing and Modular Typography Grid",
     "excerpt": "Step-by-step instructions for establishing mathematical spacing scales, fluid typography clamp functions, and scalable component tokens.",
-    "date": "2026-08-08",
+    "date": "2026-08-12",
     "readTime": "8 min read",
     "author": {
       "name": "Elena Rostova",
@@ -2146,7 +2960,7 @@ const BLOG_POSTS = [
     "slug": "b2b-enterprise-ux-onboarding-activation-flows",
     "title": "B2B Enterprise UX: Designing Product Onboarding That Accelerates Time-to-Value",
     "excerpt": "How to move beyond generic product tours and design interactive activation checklists that get enterprise teams to their \"Aha!\" moment on day one.",
-    "date": "2026-08-03",
+    "date": "2026-08-09",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -2198,7 +3012,7 @@ const BLOG_POSTS = [
     "slug": "aeo-geo-search-engine-optimization-for-designers",
     "title": "AEO & GEO for Product Designers: How Answer Engines Index UX and UI Content",
     "excerpt": "A comprehensive primer on optimizing digital products for Answer Engine Optimization (Perplexity, ChatGPT Search) and Generative Engine Optimization (Google AI Overviews).",
-    "date": "2026-07-29",
+    "date": "2026-08-06",
     "readTime": "10 min read",
     "author": {
       "name": "Majid Khan",
