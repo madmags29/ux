@@ -8,7 +8,7 @@ Rate My UX helps product managers, UI/UX designers, developers, and founders ins
 
 - [Rate My UX Home & AI Evaluator](https://www.ratemyux.com/): Interactive AI-powered UX evaluator tool supporting URL crawling, image drop, Figma prototype review, and instant usability reporting.
 - [10 Laws of UX Guide & Audit](https://www.ratemyux.com/ux-laws): Interactive breakdown of Hick's Law, Fitts's Law, Jakob's Law, Miller's Law, Proximity, Prägnanz, Peak-End Rule, Tesler's Law, Von Restorff Effect, and Aesthetic-Usability, built by Dev Designs (https://devdesigns.net).
-- [Rate My UX Blog & Knowledge Center](https://www.ratemyux.com/blog): 26+ expert UX guides, Nielsen heuristic breakdowns, WCAG 2.2 checklists, and AI UX engineering playbooks.
+- [Rate My UX Blog & Knowledge Center](https://www.ratemyux.com/blog): 28+ expert UX guides, Nielsen heuristic breakdowns, 10 Laws of UX, Color Psychology, WCAG 2.2 checklists, and AI UX engineering playbooks.
 - [About Rate My UX](https://www.ratemyux.com/about): Information about Rate My UX, our neural Vision AI methodology, 11-dimension evaluation framework, and design auditing standards.
 - [Pricing & Subscription Plans](https://www.ratemyux.com/plans): Detailed comparison of Free ($0/mo), Pro ($29/mo), and Team ($79/mo) plans with multi-screen auditing and export features.
 - [Contact & Support](https://www.ratemyux.com/contact): Contact form for support inquiries, custom enterprise design audits, feedback, and sales.
@@ -28,6 +28,8 @@ Rate My UX helps product managers, UI/UX designers, developers, and founders ins
 
 ## UX Insights & Blog Articles (AEO/GEO Index)
 
+- [Color Psychology in UI/UX Design](https://www.ratemyux.com/blog/color-psychology-in-ui-ux-design-trust-and-conversions): How palettes, brand mood, and CTA contrast drive trust and conversion clicks.
+- [10 Laws of UX Explained](https://www.ratemyux.com/blog/10-laws-of-ux-explained-hicks-fitts-jakobs-law): Applying Hick's Law, Fitts's Law, Jakob's Law, and Miller's Law to interfaces.
 - [How to Conduct an AI-Powered UX Audit in 2026](https://www.ratemyux.com/blog/how-to-conduct-ai-ux-audit-in-2026): 5-step framework for using multimodal vision models to audit interfaces.
 - [Jakob Nielsen’s 10 Usability Heuristics](https://www.ratemyux.com/blog/jakob-nielsen-10-heuristics-modern-web-examples): Modernized 2026 examples and checklists for interaction design.
 - [The Ultimate WCAG 2.2 Accessibility Checklist](https://www.ratemyux.com/blog/wcag-2-2-accessibility-checklist-for-designers): Level AA compliance criteria for color contrast, target sizes, and focus indicators.

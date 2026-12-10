@@ -13,11 +13,215 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
-    "id": 17,
+    "id": "28",
+    "slug": "color-psychology-in-ui-ux-design-trust-and-conversions",
+    "title": "Color Psychology in UI/UX Design: How Palettes Shape Trust, Mood & CTA Clicks",
+    "excerpt": "Discover how strategic color psychology, brand mood alignment, and semantic CTA contrast directly influence user trust, perceived usability, and conversion rates.",
+    "date": "2026-12-10",
+    "readTime": "9 min read",
+    "author": {
+      "name": "Majid Khan",
+      "role": "Head of Product & Design",
+      "avatar": "/authors/majid-khan.jpg"
+    },
+    "category": "Conversion & CRO",
+    "tags": [
+      "Color Psychology",
+      "UI Design",
+      "Conversion Optimization",
+      "CTA Contrast",
+      "Brand Trust"
+    ],
+    "quickAnswer": "Color accounts for up to 85% of a user’s initial product trust judgment. High-converting UI palettes pair a calm brand-aligned base (blue for FinTech/SaaS trust, dark slate for developer focus, violet for AI innovation) with a single high-contrast accent reserved strictly for primary CTAs—driving 15–28% higher click-through rates while maintaining WCAG 2.2 AA contrast.",
+    "faqs": [
+      {
+        "question": "Which color converts best for primary CTA buttons in SaaS?",
+        "answer": "No single universal color wins everywhere; what matters is visual isolation (the Von Restorff Effect) and luminance contrast against the surrounding surface. High-contrast violet, emerald green, or vibrant orange CTAs outperform muted brand-colored buttons by 15–28% when reserved exclusively for primary actions."
+      },
+      {
+        "question": "Why does blue dominate FinTech and enterprise SaaS interfaces?",
+        "answer": "Blue triggers psychological associations with stability, security, and analytical reliability. Over 70% of leading banking, healthcare, and B2B SaaS platforms anchor their visual trust on deep navy or cobalt blues."
+      },
+      {
+        "question": "How does Rate My UX audit Color Psychology automatically?",
+        "answer": "Rate My UX’s Vision AI analyzes your live screens or Figma prototypes for dominant emotional mood, industry-audience alignment, semantic error/warning/success clarity, and primary CTA contrast isolation, producing a dedicated 0–100 Color Psychology score."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Before a visitor reads your headline or understands your value proposition, their visual cortex has already processed your color palette in less than 50 milliseconds. In digital products, color is not mere decoration—it is an emotional and behavioral signal that governs trust, cognitive calm, and conversion action."
+      },
+      {
+        "type": "heading",
+        "id": "emotional-mapping",
+        "title": "1. Matching Brand Palette to User Psychology"
+      },
+      {
+        "type": "paragraph",
+        "text": "Every color family carries deeply ingrained cultural and biological associations. When a FinTech checkout uses aggressive neon red for informational badges, or a meditation app uses harsh high-saturation yellow, users experience subconscious cognitive dissonance—reducing trust before they interact."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Color Family",
+          "Psychological Signal",
+          "Best-Fit Product Verticals"
+        ],
+        "rows": [
+          [
+            "Cobalt & Navy Blue",
+            "Trust, security, reliability",
+            "FinTech, B2B SaaS, Healthcare"
+          ],
+          [
+            "Violet & Indigo",
+            "AI intelligence, creativity, innovation",
+            "AI Tools, Design Platforms, SaaS"
+          ],
+          [
+            "Emerald Green",
+            "Growth, confirmation, low risk",
+            "WealthTech, Sustainability, Success States"
+          ],
+          [
+            "Amber & Warm Orange",
+            "Energy, caution, urgency",
+            "Promotions, Trial Alerts, Onboarding Nudges"
+          ],
+          [
+            "Deep Slate & Charcoal",
+            "Focus, precision, luxury",
+            "Developer Tools, Analytics, Media"
+          ]
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "cta-isolation",
+        "title": "2. Reserve One Accent Color for Primary Actions"
+      },
+      {
+        "type": "paragraph",
+        "text": "The most common color mistake in modern web apps is reusing the primary CTA color for decorative icons, category pills, and secondary links. When everything is highlighted, nothing stands out. Reserving a single high-contrast accent strictly for primary conversion actions leverages the Von Restorff Effect to guide user attention effortlessly."
+      },
+      {
+        "type": "callout",
+        "title": "Color Psychology Audit Checklist",
+        "points": [
+          "Verify 60-30-10 balance: 60% neutral surface, 30% secondary structure, 10% primary accent.",
+          "Never reuse error red (#ef4444) or warning amber (#f59e0b) for decorative UI badges.",
+          "Ensure primary CTA buttons achieve at least 4.5:1 text contrast and 3:1 adjacent surface contrast.",
+          "Test emotional mood alignment in both Dark Mode and Light Mode to prevent halation."
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "ai-color-audits",
+        "title": "3. Auditing Color Psychology with Vision AI"
+      },
+      {
+        "type": "paragraph",
+        "text": "With Rate My UX, every website or Figma prototype evaluation now includes a dedicated Color Psychology & Emotional Alignment score alongside 11 usability dimensions. Our team at Dev Designs (devdesigns.net) also helps product teams rebuild cohesive, accessible color systems that lift conversions."
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "slug": "10-laws-of-ux-explained-hicks-fitts-jakobs-law",
+    "title": "10 Laws of UX Explained: How Hick’s, Fitts’s, and Jakob’s Laws Drive Conversions",
+    "excerpt": "A practical engineering guide to the 10 foundational Laws of UX—and how applying cognitive psychology principles eliminates friction across web and mobile apps.",
+    "date": "2026-12-06",
+    "readTime": "10 min read",
+    "author": {
+      "name": "Sarah Chen",
+      "role": "Principal UX Architect",
+      "avatar": "/authors/sarah-chen.jpg"
+    },
+    "category": "Heuristics",
+    "tags": [
+      "Laws of UX",
+      "Hicks Law",
+      "Fitts Law",
+      "Jakobs Law",
+      "Cognitive Psychology"
+    ],
+    "quickAnswer": "The 10 Laws of UX translate human cognitive psychology into concrete interface rules: Hick’s Law limits choices to speed up decisions, Fitts’s Law sizes and places buttons for effortless tapping, Jakob’s Law respects familiar conventions, and Miller’s Law chunks information into 5–7 digestible groups—collectively cutting bounce rates and boosting task completion.",
+    "faqs": [
+      {
+        "question": "What are the 3 most impactful Laws of UX for landing pages?",
+        "answer": "Hick’s Law (reducing competing navigation links and CTAs), the Von Restorff Effect (visually isolating the primary action button), and Jakob’s Law (keeping familiar header, pricing, and checkout structures) deliver the fastest conversion lifts."
+      },
+      {
+        "question": "How do Fitts’s Law and Hick’s Law work together on mobile?",
+        "answer": "Hick’s Law ensures the user isn’t overwhelmed by 12 menu options on a small screen, while Fitts’s Law guarantees the remaining primary actions are at least 48×48px and placed comfortably inside the lower thumb zone."
+      },
+      {
+        "question": "Can I automatically audit my website against all 10 Laws of UX?",
+        "answer": "Yes. Rate My UX evaluates every submitted URL, screenshot, or Figma prototype against all 10 Laws of UX—producing a pass/fail breakdown with specific UI evidence for every law."
+      }
+    ],
+    "content": [
+      {
+        "type": "intro",
+        "text": "Great user experience is not subjective guesswork—it is applied cognitive science. While visual trends evolve every year, human working memory, motor control, and pattern recognition remain constant. The 10 Laws of UX codify how real users perceive, decide, and interact with digital interfaces."
+      },
+      {
+        "type": "heading",
+        "id": "decision-and-ergonomics",
+        "title": "1. Decision Speed & Motor Ergonomics (Hick’s & Fitts’s Laws)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hick’s Law states that decision time grows logarithmically with the number and complexity of choices. Meanwhile, Fitts’s Law proves that the time required to tap or click a target depends on its size and distance. Together, they dictate a clear rule: present fewer choices, and make the primary choice large, obvious, and close to the user’s natural cursor or thumb position."
+      },
+      {
+        "type": "steps",
+        "items": [
+          {
+            "title": "Hick’s Law — Streamline Choices",
+            "description": "Cap top navigation at 5–7 items and use progressive disclosure for advanced filters or secondary settings."
+          },
+          {
+            "title": "Fitts’s Law — Size & Place Targets",
+            "description": "Enforce 48×48px minimum touch targets on mobile and keep primary form submit buttons directly below the final input."
+          },
+          {
+            "title": "Jakob’s Law — Respect Conventions",
+            "description": "Users spend most of their time on other apps. Keep search, login, cart, and navigation patterns predictable."
+          },
+          {
+            "title": "Miller’s Law — Chunk Information",
+            "description": "Group long forms into 3–4 logical steps and limit executive dashboard KPIs to 4–5 scannable cards."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "id": "gestalt-and-memory",
+        "title": "2. Visual Grouping & Peak-End Memory"
+      },
+      {
+        "type": "paragraph",
+        "text": "Laws like Proximity, Prägnanz, and the Von Restorff Effect govern how the eye groups related controls and spots key actions. Meanwhile, the Peak-End Rule reminds product teams that onboarding milestones and confirmation screens leave a lasting impression far stronger than routine middle steps."
+      },
+      {
+        "type": "callout",
+        "title": "Explore & Audit All 10 Laws of UX",
+        "points": [
+          "Browse our interactive 10 Laws of UX reference at ratemyux.com/ux-laws.",
+          "Run a free Vision AI audit on the homepage to get a Law-by-Law pass/fail scorecard.",
+          "Need hands-on UX redesign support? Reach out to Dev Designs at devdesigns.net."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "26",
     "slug": "ai-agentic-ux-designing-interfaces-for-autonomous-llms",
     "title": "Designing for Agentic AI: UX Patterns for Autonomous Agents & Copilots",
     "excerpt": "Explore cutting-edge design patterns for agentic workflows: ambient reasoning indicators, human-in-the-loop checkpoint gates, confidence thresholds, and undoable state machines.",
-    "date": "2026-11-20",
+    "date": "2026-12-01",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -116,11 +320,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 18,
+    "id": "25",
     "slug": "enterprise-data-table-ux-dense-information-patterns",
     "title": "Enterprise Data Table UX: Designing High-Density Grids for Power Users",
     "excerpt": "Master the interaction design of enterprise data grids: column pinning, inline cell editing, multi-sort logic, virtualized DOM scrolling, and contextual batch action bars.",
-    "date": "2026-11-14",
+    "date": "2026-11-26",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -225,11 +429,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 19,
+    "id": "24",
     "slug": "empty-states-and-error-boundaries-ux-best-practices",
     "title": "Zero-Data & Error States: Designing Resilient Empty States That Convert",
     "excerpt": "Turn dead ends into activation engines. How to design first-use empty states, zero-search fallbacks, permission gates, and empathetic React error boundaries.",
-    "date": "2026-11-08",
+    "date": "2026-11-21",
     "readTime": "8 min read",
     "author": {
       "name": "Alex Rivera",
@@ -304,11 +508,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 1,
+    "id": "23",
     "slug": "how-to-conduct-ai-ux-audit-in-2026",
     "title": "How to Conduct an AI-Powered UX Audit in 2026: Complete Step-by-Step Guide",
     "excerpt": "Discover how modern product teams use multimodal neural Vision AI models to audit usability, catch Jakob Nielsen heuristic violations, and accelerate redesign cycles by 10x.",
-    "date": "2026-11-02",
+    "date": "2026-11-16",
     "readTime": "8 min read",
     "author": {
       "name": "Majid Khan",
@@ -448,11 +652,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 20,
+    "id": "22",
     "slug": "pricing-page-ux-psychology-decoy-effect-anchoring",
     "title": "Pricing Page UX Psychology: Decoy Effect, Anchoring, and Annual Toggles",
     "excerpt": "The behavioral economics of high-converting SaaS pricing tables: framing effects, cognitive heuristics, decoy tiers, feature comparison tables, and frictionless checkout CTAs.",
-    "date": "2026-10-27",
+    "date": "2026-11-11",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -545,11 +749,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 2,
+    "id": "21",
     "slug": "jakob-nielsen-10-heuristics-modern-web-examples",
     "title": "Jakob Nielsen’s 10 Usability Heuristics: Practical 2026 Examples & Checklists",
     "excerpt": "A comprehensive, modernized breakdown of the 10 golden rules of interaction design with real-world SaaS, AI, and mobile app implementations.",
-    "date": "2026-10-21",
+    "date": "2026-11-06",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -686,11 +890,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 21,
+    "id": "20",
     "slug": "multimodal-ux-design-voice-haptics-vision",
     "title": "Multimodal UX Design: Integrating Voice, Haptics, and Vision AI",
     "excerpt": "How to architect seamless sensory interaction loops across speech recognition, physical device haptics, spatial computing, and camera-first computer vision.",
-    "date": "2026-10-15",
+    "date": "2026-11-01",
     "readTime": "8 min read",
     "author": {
       "name": "Alex Rivera",
@@ -754,11 +958,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 3,
+    "id": "19",
     "slug": "wcag-2-2-accessibility-checklist-for-designers",
     "title": "The Ultimate WCAG 2.2 Accessibility Checklist for UX/UI Designers",
     "excerpt": "Step-by-step guide to achieving Level AA compliance under WCAG 2.2, covering focus appearance, target sizes, color contrast, and cognitive accessibility.",
-    "date": "2026-10-09",
+    "date": "2026-10-27",
     "readTime": "7 min read",
     "author": {
       "name": "Elena Rostova",
@@ -837,11 +1041,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 22,
+    "id": "18",
     "slug": "apca-vs-wcag2-accessible-perceptual-contrast-algorithms",
     "title": "APCA vs WCAG 2 Contrast: The Future of Accessible Color Systems",
     "excerpt": "Deep dive into the Advanced Perceptual Contrast Algorithm (APCA): why the 4.5:1 ratio fails in dark mode, spatial frequency calculations, and migrating design tokens to WCAG 3 standards.",
-    "date": "2026-10-03",
+    "date": "2026-10-22",
     "readTime": "9 min read",
     "author": {
       "name": "Elena Rostova",
@@ -942,11 +1146,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 4,
+    "id": "17",
     "slug": "cro-ux-heuristics-boosting-saas-conversions",
     "title": "12 High-Impact CRO UX Tweaks That Boost SaaS Conversion Rates by 40%",
     "excerpt": "Practical conversion rate optimization heuristics that eliminate checkout friction, clarify value propositions, and turn visitors into paying customers.",
-    "date": "2026-09-27",
+    "date": "2026-10-17",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1024,11 +1228,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 23,
+    "id": "16",
     "slug": "product-gamification-ux-retention-progress-mechanics",
     "title": "Product Gamification UX: Ethical Retention Loops and Progress Mechanics",
     "excerpt": "How to utilize behavioral psychology, the Zeigarnik effect, and milestone celebrations to build sticky SaaS experiences without relying on toxic dark patterns.",
-    "date": "2026-09-21",
+    "date": "2026-10-12",
     "readTime": "8 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1099,11 +1303,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 5,
+    "id": "15",
     "slug": "mobile-ux-design-thumb-zone-ergonomics",
     "title": "Mobile UX Architecture: Mastering the Thumb Zone & Touch Target Ergonomics",
     "excerpt": "How to design mobile web applications and native apps tailored for one-handed thumb interaction and natural physical ergonomics.",
-    "date": "2026-09-15",
+    "date": "2026-10-07",
     "readTime": "6 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1170,11 +1374,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 6,
+    "id": "14",
     "slug": "ai-in-ux-design-vision-models-vs-manual-audits",
     "title": "Vision AI vs Manual UX Audits: Accuracy, Speed, and Cost Benchmark",
     "excerpt": "An in-depth empirical comparison of AI vision design auditing tools against senior human UX consultants across 50 production websites.",
-    "date": "2026-09-09",
+    "date": "2026-10-02",
     "readTime": "8 min read",
     "author": {
       "name": "Majid Khan",
@@ -1257,11 +1461,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 24,
+    "id": "13",
     "slug": "mobile-gesture-navigation-swipe-physics-ux",
     "title": "Mobile Gesture Architecture: Swipe Physics, Rubber-Banding, and Edge Triggers",
     "excerpt": "Architecting tactile mobile gestures: momentum curves, velocity-based sheet snapping, collision prevention with OS edge navigations, and haptic feedback maps.",
-    "date": "2026-09-03",
+    "date": "2026-09-27",
     "readTime": "9 min read",
     "author": {
       "name": "Alex Rivera",
@@ -1325,11 +1529,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 7,
+    "id": "12",
     "slug": "figma-to-production-ux-qa-handshake",
     "title": "Figma to Code: Preventing UX Degradation During Engineering Handoff",
     "excerpt": "Best practices for design systems, token synchronization, and automated QA audits to ensure production code matches the intended Figma experience.",
-    "date": "2026-08-28",
+    "date": "2026-09-22",
     "readTime": "7 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1387,11 +1591,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 25,
+    "id": "11",
     "slug": "how-many-users-usability-testing-math-nielsen",
     "title": "How Many Users Do You Really Need for Usability Testing? The Math Behind 5 Users",
     "excerpt": "Deconstructing Jakob Nielsen and Tom Landauer’s Poisson discovery curve: why 5 users catch 85% of usability bugs, diminishing returns, and testing multi-persona products.",
-    "date": "2026-08-22",
+    "date": "2026-09-17",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1460,11 +1664,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 8,
+    "id": "10",
     "slug": "cognitive-load-in-saas-dashboard-design",
     "title": "Minimizing Cognitive Load: How to Design High-Density SaaS Dashboards",
     "excerpt": "Architecting complex data visualizations, metric tables, and filtering systems without overwhelming B2B power users.",
-    "date": "2026-08-16",
+    "date": "2026-09-12",
     "readTime": "8 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1522,11 +1726,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 9,
+    "id": "9",
     "slug": "checkout-ux-teardown-ecommerce-cart-abandonment",
     "title": "Ecommerce Checkout UX Teardown: 7 Friction Points Killing Your Cart Conversions",
     "excerpt": "Analysis of high-abandonment checkout funnels and how top brands like Shopify, Stripe, and Apple eliminate friction to achieve 85%+ completion rates.",
-    "date": "2026-08-10",
+    "date": "2026-09-07",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1584,11 +1788,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 26,
+    "id": "8",
     "slug": "design-system-governance-versioning-token-deprecation",
     "title": "Design System Governance: Versioning, Token Deprecation, and Multi-Brand Scaling",
     "excerpt": "Architecting design system longevity: 3-tier token hierarchies (Global, Semantic, Component), automated deprecation linters, breaking change workflows, and cross-functional design councils.",
-    "date": "2026-08-04",
+    "date": "2026-09-02",
     "readTime": "10 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1669,11 +1873,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 10,
+    "id": "7",
     "slug": "color-contrast-and-dark-mode-ux-rules",
     "title": "Dark Mode UX Design: Contrast Ratios, Halation Prevention, and OLED Best Practices",
     "excerpt": "How to build high-end dark interfaces that reduce eye strain, conserve mobile battery life, and comply with WCAG accessibility guidelines.",
-    "date": "2026-07-29",
+    "date": "2026-08-28",
     "readTime": "6 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1731,11 +1935,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 11,
+    "id": "6",
     "slug": "micro-interactions-and-feedback-loops-guide",
     "title": "The Psychology of Micro-Interactions: Enhancing Perceived Performance & Delight",
     "excerpt": "How subtle animations, button states, and sound cues reduce perceived latency and guide users through complex flows.",
-    "date": "2026-07-23",
+    "date": "2026-08-23",
     "readTime": "7 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1782,11 +1986,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 12,
+    "id": "5",
     "slug": "form-ux-best-practices-inline-validation",
     "title": "Form Design Masterclass: Inline Validation, Autocomplete, and Error Recovery",
     "excerpt": "Eliminate form abandonment by designing intuitive inputs with realtime inline feedback, smart masks, and clear error recovery microcopy.",
-    "date": "2026-07-17",
+    "date": "2026-08-18",
     "readTime": "8 min read",
     "author": {
       "name": "Majid Khan",
@@ -1834,11 +2038,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 13,
+    "id": "4",
     "slug": "information-architecture-card-sorting-tree-testing",
     "title": "Information Architecture 101: How to Organize Complex Navigation with Tree Testing",
     "excerpt": "A practical guide to structuring intuitive sitemaps, nested menus, and product categories using quantitative card sorting and tree testing.",
-    "date": "2026-07-11",
+    "date": "2026-08-13",
     "readTime": "7 min read",
     "author": {
       "name": "Sarah Chen",
@@ -1886,11 +2090,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 14,
+    "id": "3",
     "slug": "design-system-tokens-spacing-typography-scale",
     "title": "Design Token Foundations: Building an 8pt Spacing and Modular Typography Grid",
     "excerpt": "Step-by-step instructions for establishing mathematical spacing scales, fluid typography clamp functions, and scalable component tokens.",
-    "date": "2026-07-05",
+    "date": "2026-08-08",
     "readTime": "8 min read",
     "author": {
       "name": "Elena Rostova",
@@ -1938,11 +2142,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 15,
+    "id": "2",
     "slug": "b2b-enterprise-ux-onboarding-activation-flows",
     "title": "B2B Enterprise UX: Designing Product Onboarding That Accelerates Time-to-Value",
     "excerpt": "How to move beyond generic product tours and design interactive activation checklists that get enterprise teams to their \"Aha!\" moment on day one.",
-    "date": "2026-06-29",
+    "date": "2026-08-03",
     "readTime": "9 min read",
     "author": {
       "name": "Majid Khan",
@@ -1990,11 +2194,11 @@ const BLOG_POSTS = [
     ]
   },
   {
-    "id": 16,
+    "id": "1",
     "slug": "aeo-geo-search-engine-optimization-for-designers",
     "title": "AEO & GEO for Product Designers: How Answer Engines Index UX and UI Content",
     "excerpt": "A comprehensive primer on optimizing digital products for Answer Engine Optimization (Perplexity, ChatGPT Search) and Generative Engine Optimization (Google AI Overviews).",
-    "date": "2026-06-23",
+    "date": "2026-07-29",
     "readTime": "10 min read",
     "author": {
       "name": "Majid Khan",
