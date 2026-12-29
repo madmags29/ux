@@ -54,9 +54,9 @@ export default function AboutPage() {
     <div>
       <SEO
         title="About Rate My UX | Built for Designers &amp; Product Teams"
-        description="Learn how Rate My UX combines Vision AI, Nielsen's 10 Heuristics, 10 Laws of UX, Color Psychology, and WCAG 2.2 to audit web apps and Figma prototypes."
+        description="Why Dev Designs created Rate My UX: practical usability reviews combining Nielsen's 10 Heuristics, 10 Laws of UX, Color Psychology, and WCAG 2.2."
         canonicalPath="/about"
-        keywords="About Rate My UX, AI UX Methodology, Nielsen Heuristic Audit, Laws of UX Audit, WCAG 2.2 Accessibility Check, AI Design Critique Framework, Usability Standards"
+        keywords="About Rate My UX, UX Audit Methodology, Nielsen Heuristic Audit, Laws of UX Audit, WCAG 2.2 Accessibility Check, Usability Standards"
         schema={ABOUT_SCHEMA}
       />
 
@@ -82,16 +82,16 @@ export default function AboutPage() {
         <section className="page-section">
           <div className="about-mission glass-panel">
             <div className="about-mission__content">
-              <h2>Our <span className="text-gradient">Mission</span></h2>
+              <h2>Why We <span className="text-gradient">Built This</span></h2>
               <p>
-                Exceptional UX should not be gatekept by $15,000 agency audit fees or multi-week review cycles.
-                Every founder, product manager, and developer deserves access to rigorous, evidence-based usability
-                feedback before launching to real users.
+                Great user experience shouldn’t require a $15,000 agency retainer or a three-week wait just to spot
+                obvious usability flaws. Every founder, product manager, and developer deserves honest, structured feedback
+                before shipping a new feature or landing page to real customers.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                We combine the analytical power of Jakob Nielsen's 10 Usability Heuristics, 10 foundational Laws of UX,
-                W3C WCAG 2.2 accessibility criteria, and conversion rate optimization (CRO) frameworks with multimodal
-                neural Vision AI models — empowering teams to catch usability defects before they harm revenue.
+                At Dev Designs, we built Rate My UX around the exact checklists our senior designers use on client projects—bringing
+                together Jakob Nielsen’s 10 Usability Heuristics, 10 foundational Laws of UX, Color Psychology, and W3C WCAG 2.2
+                accessibility standards so your team can fix friction early.
               </p>
             </div>
             <div className="about-mission__stat-grid">

@@ -246,8 +246,8 @@ function EvaluatorPage() {
   return (
     <>
       <SEO
-        title="Rate My UX — Evaluate UX with Neural Precision &amp; AI Audit"
-        description="Evaluate any website, app, or Figma prototype with Vision AI. Score 11 UX dimensions, 10 Laws of UX, Nielsen heuristics, Color Psychology &amp; WCAG 2.2."
+        title="Rate My UX — Spot UX Friction Before Your Users Do"
+        description="Review any website, app, or Figma prototype in under a minute. Get practical scores across 11 UX dimensions, 10 Laws of UX, Color Psychology, and WCAG 2.2."
         canonicalPath="/"
         schema={HOME_SCHEMA}
       />
@@ -320,16 +320,15 @@ function EvaluatorPage() {
           <div className="hero__content">
             <div className="hero__badge">
               <span className="hero__badge-dot" />
-              AI-Powered UX Intelligence
+              Practical UX Reviews for Modern Teams
             </div>
             <h1 className="hero__title">
-              Evaluate UX with
+              Spot UX Friction
               <br />
-              <span className="text-gradient-full">Neural Precision</span>
+              <span className="text-gradient-full">Before Users Do</span>
             </h1>
             <p className="hero__subtitle">
-              Upload any prototype or paste a URL — our Vision AI dissects every screen,
-              scores 11 dimensions, 10 Laws of UX &amp; Color Psychology, and delivers an actionable UX roadmap in seconds.
+              Upload your Figma screens or paste a live website URL to get an honest, structured UX review—covering 11 usability dimensions, 10 Laws of UX &amp; Color Psychology—in under a minute.
             </p>
 
             {/* Mode Tabs */}
@@ -501,10 +500,10 @@ function EvaluatorPage() {
         <section className="container" style={{ maxWidth: '960px', margin: '0 auto 4rem', padding: '0 1rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.9rem)', marginBottom: '0.5rem' }}>
-              What Our <span className="text-gradient">Vision AI</span> Evaluates
+              What Each <span className="text-gradient">UX Review</span> Covers
             </h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', maxWidth: '640px', margin: '0 auto' }}>
-              Every live website URL, Figma prototype, and uploaded design screen is audited across usability engineering, cognitive psychology, and visual trust.
+              Every live website URL, Figma prototype, and uploaded design screen is reviewed across real-world usability, cognitive psychology, and visual trust.
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', marginBottom: '3.5rem' }}>

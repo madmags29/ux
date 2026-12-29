@@ -102,8 +102,8 @@ const PLANS = [
 
 const FAQ = [
   {
-    q: 'How does Rate My UX analyze my design with AI?',
-    a: 'Rate My UX uses multimodal neural Vision AI models. When you provide a website URL, Figma link, or upload screenshots, our engine crawls the visual viewport, inspects layout hierarchies, typography scales, contrast ratios, and interactive touch targets, producing structured scores across 11 usability dimensions in under 60 seconds.'
+    q: 'How does Rate My UX analyze my design?',
+    a: 'When you paste a website URL, share a Figma link, or upload screenshots, Rate My UX inspects your layout hierarchy, typography scale, color contrast, interactive touch targets, and conversion flow—producing clear scores across 11 usability dimensions, 10 Laws of UX, and Color Psychology in under 60 seconds.'
   },
   {
     q: 'Can I start using Rate My UX for free?',
