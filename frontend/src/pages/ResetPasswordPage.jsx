@@ -39,7 +39,9 @@ export default function ResetPasswordPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, newPassword }),
       });
-      const data = await res.json();
+      const raw = await res.text();
+      let data = {};
+      try { data = JSON.parse(raw); } catch { throw new Error(`Server returned HTTP ${res.status}. Please try again.`); }
       if (!res.ok) throw new Error(data.error || 'Failed to reset password.');
       setSuccess(data.message || 'Your password has been updated. You can now sign in.');
       setNewPassword('');

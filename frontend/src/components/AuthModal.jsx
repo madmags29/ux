@@ -126,7 +126,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email }),
           });
-          const data = await res.json();
+          const raw = await res.text();
+          let data = {};
+          try { data = JSON.parse(raw); } catch { throw new Error(`Server returned HTTP ${res.status}. Please try again.`); }
           if (!res.ok) throw new Error(data.error || 'Failed to send reset code.');
           setResetSessionToken(data.resetSessionToken || '');
           setResetStep('verify');
@@ -141,7 +143,9 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
               newPassword,
             }),
           });
-          const data = await res.json();
+          const raw = await res.text();
+          let data = {};
+          try { data = JSON.parse(raw); } catch { throw new Error(`Server returned HTTP ${res.status}. Please try again.`); }
           if (!res.ok) throw new Error(data.error || 'Failed to reset password.');
           setTab('login');
           setResetStep('request');
