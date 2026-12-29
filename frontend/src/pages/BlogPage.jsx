@@ -432,157 +432,7 @@ export default function BlogPage() {
             </button>
           </div>
         ) : (
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-              gap: '1.75rem',
-            }}
-          >
-            {filteredPosts.map((post, idx) => (
-              <AnimatedSection key={post.slug} delay={(idx % 6) * 60}>
-                <article
-                  className="glass-panel"
-                  style={{
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    padding: '1.75rem',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--glass-border)',
-                    transition: 'transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
-                    cursor: 'pointer',
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.borderColor = 'var(--glass-border-hover)';
-                    e.currentTarget.style.boxShadow = 'var(--glass-shadow-hover)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.borderColor = 'var(--glass-border)';
-                    e.currentTarget.style.boxShadow = 'var(--glass-shadow)';
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '0.85rem',
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: '0.75rem',
-                        fontWeight: 700,
-                        color: 'var(--accent-cyan)',
-                        padding: '0.2rem 0.6rem',
-                        borderRadius: '12px',
-                        background: 'rgba(0, 240, 255, 0.1)',
-                      }}
-                    >
-                      {post.category}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: '0.75rem',
-                        color: 'var(--text-tertiary)',
-                      }}
-                    >
-                      {post.readTime}
-                    </span>
-                  </div>
-
-                  <h3
-                    style={{
-                      fontSize: '1.15rem',
-                      lineHeight: 1.4,
-                      marginBottom: '0.75rem',
-                      fontFamily: 'var(--font-heading)',
-                    }}
-                  >
-                    <Link
-                      to={`/blog/${post.slug}`}
-                      style={{
-                        color: 'var(--text-primary)',
-                        textDecoration: 'none',
-                      }}
-                    >
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p
-                    style={{
-                      fontSize: '0.88rem',
-                      color: 'var(--text-secondary)',
-                      lineHeight: 1.6,
-                      marginBottom: '1.25rem',
-                      flex: 1,
-                    }}
-                  >
-                    {post.excerpt}
-                  </p>
-
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      paddingTop: '1rem',
-                      borderTop: '1px solid var(--border)',
-                      marginTop: 'auto',
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                      }}
-                    >
-                      <img
-                        src={post.author.avatar}
-                        alt={post.author.name}
-                        onError={(e) => {
-                          e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author.name)}&background=6c5ce7&color=fff`;
-                        }}
-                        style={{
-                          width: '28px',
-                          height: '28px',
-                          borderRadius: '50%',
-                          objectFit: 'cover',
-                        }}
-                      />
-                      <span
-                        style={{
-                          fontSize: '0.8rem',
-                          color: 'var(--text-primary)',
-                          fontWeight: 500,
-                        }}
-                      >
-                        {post.author.name}
-                      </span>
-                    </div>
-
-                    <span
-                      style={{
-                        fontSize: '0.75rem',
-                        color: 'var(--text-tertiary)',
-                      }}
-                    >
-                      {new Date(post.date).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}
-                    </span>
-                  </div>
-                </article>
-              </AnimatedSection>
-            ))}
-          </div>
+          <PaginatedBlogGrid filteredPosts={filteredPosts} />
         )}
 
         {/* Global Bottom CTA */}
@@ -626,5 +476,193 @@ export default function BlogPage() {
         </AnimatedSection>
       </section>
     </div>
+  );
+}
+
+function PaginatedBlogGrid({ filteredPosts }) {
+  const [page, setPage] = useState(1);
+  const perPage = 9;
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / perPage));
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * perPage;
+  const visiblePosts = filteredPosts.slice(start, start + perPage);
+
+  const goToPage = (nextPage) => {
+    setPage(nextPage);
+    window.scrollTo({ top: 380, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+          gap: '1.75rem',
+        }}
+      >
+        {visiblePosts.map((post, idx) => (
+          <AnimatedSection key={post.slug} delay={(idx % 6) * 60}>
+            <article
+              className="glass-panel"
+              style={{
+                height: '100%',
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '1.75rem',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--glass-border)',
+                transition: 'transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease',
+                cursor: 'pointer',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-4px)';
+                e.currentTarget.style.borderColor = 'var(--glass-border-hover)';
+                e.currentTarget.style.boxShadow = 'var(--glass-shadow-hover)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.borderColor = 'var(--glass-border)';
+                e.currentTarget.style.boxShadow = 'var(--glass-shadow)';
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '0.85rem',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    color: 'var(--accent-cyan)',
+                    padding: '0.2rem 0.6rem',
+                    borderRadius: '12px',
+                    background: 'rgba(0, 240, 255, 0.1)',
+                  }}
+                >
+                  {post.category}
+                </span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>
+                  {post.readTime}
+                </span>
+              </div>
+
+              <h3
+                style={{
+                  fontSize: '1.15rem',
+                  lineHeight: 1.4,
+                  marginBottom: '0.75rem',
+                  fontFamily: 'var(--font-heading)',
+                }}
+              >
+                <Link
+                  to={`/blog/${post.slug}`}
+                  style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
+                >
+                  {post.title}
+                </Link>
+              </h3>
+
+              <p
+                style={{
+                  fontSize: '0.88rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.6,
+                  marginBottom: '1.25rem',
+                  flex: 1,
+                }}
+              >
+                {post.excerpt}
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  paddingTop: '1rem',
+                  borderTop: '1px solid var(--border)',
+                  marginTop: 'auto',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <img
+                    src={post.author.avatar}
+                    alt={post.author.name}
+                    onError={(e) => {
+                      e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(post.author.name)}&background=6c5ce7&color=fff`;
+                    }}
+                    style={{
+                      width: '28px',
+                      height: '28px',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-primary)', fontWeight: 500 }}>
+                    {post.author.name}
+                  </span>
+                </div>
+
+                <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>
+                  {new Date(post.date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </span>
+              </div>
+            </article>
+          </AnimatedSection>
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            gap: '0.5rem',
+            marginTop: '2.5rem',
+            flexWrap: 'wrap',
+          }}
+        >
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={safePage <= 1}
+            onClick={() => goToPage(safePage - 1)}
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.85rem' }}
+          >
+            ← Prev
+          </button>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={p === safePage ? 'btn btn-primary' : 'btn btn-secondary'}
+              onClick={() => goToPage(p)}
+              style={{ padding: '0.45rem 0.85rem', fontSize: '0.85rem', minWidth: '38px' }}
+            >
+              {p}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={safePage >= totalPages}
+            onClick={() => goToPage(safePage + 1)}
+            style={{ padding: '0.45rem 0.9rem', fontSize: '0.85rem' }}
+          >
+            Next →
+          </button>
+        </div>
+      )}
+    </>
   );
 }

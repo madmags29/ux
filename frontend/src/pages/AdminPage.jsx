@@ -566,6 +566,28 @@ export default function AdminPage() {
             </div>
             <div style={{ fontSize: '2.5rem', fontWeight: 700, fontFamily: 'var(--font-heading)', color: 'var(--accent-cyan)' }}>{contacts.length}</div>
           </div>
+
+          <div
+            onClick={() => setActiveTab('feedback')}
+            className="glass-panel"
+            style={{
+              padding: '1.5rem',
+              textAlign: 'center',
+              cursor: 'pointer',
+              border: activeTab === 'feedback' ? '1px solid #f59e0b' : '1px solid var(--glass-border)',
+              transition: 'all 0.2s ease',
+              boxShadow: activeTab === 'feedback' ? '0 0 15px rgba(245, 158, 11, 0.2)' : 'none',
+            }}
+          >
+            <div style={{ fontSize: '0.75rem', color: activeTab === 'feedback' ? '#f59e0b' : 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+              Avg Feedback Rating {activeTab === 'feedback' && '• Active'}
+            </div>
+            <div style={{ fontSize: '2.5rem', fontWeight: 700, fontFamily: 'var(--font-heading)', color: '#f59e0b' }}>
+              {feedback.length > 0
+                ? `${(feedback.reduce((acc, f) => acc + (Number(f.rating) || 0), 0) / feedback.length).toFixed(1)} ★`
+                : '—'}
+            </div>
+          </div>
         </div>
       </AnimatedSection>
 

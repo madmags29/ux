@@ -1092,6 +1092,7 @@ app.post(['/api/evaluate', '/evaluate'], upload.array('images', 20), async (req,
     }
 
     // Persist evaluation record (MongoDB with JSON fallback)
+    let savedEvalId = null;
     try {
       const userPayload = getUserFromReq(req);
       const evalRecord = {
@@ -1121,6 +1122,7 @@ app.post(['/api/evaluate', '/evaluate'], upload.array('images', 20), async (req,
         evaluations.unshift(evalRecord);
         saveJSON(EVALUATIONS_FILE, evaluations);
       }
+      savedEvalId = evalRecord.id;
     } catch (saveErr) {
       console.error('Failed to persist evaluation record:', saveErr);
       try {
@@ -1147,7 +1149,7 @@ app.post(['/api/evaluate', '/evaluate'], upload.array('images', 20), async (req,
     }
 
     setTimeout(() => cleanup(), 300000);
-    send('done', { message: 'Evaluation complete!' });
+    send('done', { message: 'Evaluation complete!', evaluationId: savedEvalId });
     res.end();
 
   } catch (error) {
@@ -1156,6 +1158,88 @@ app.post(['/api/evaluate', '/evaluate'], upload.array('images', 20), async (req,
     cleanup();
     send('error', { message: error.message || 'Evaluation failed.' });
     res.end();
+  }
+});
+
+// ─── Shareable Public Report & Email Summary Endpoints ────────────────────────
+app.get(['/api/evaluations/public/:id', '/evaluations/public/:id'], async (req, res) => {
+  try {
+    const evalId = req.params.id;
+    let record = null;
+    try {
+      const db = await connectDB();
+      if (db) {
+        record = await Evaluation.findOne({ id: evalId }, { userId: 0, userEmail: 0, 'screens.screenshotBase64': 0 }).lean();
+      }
+    } catch (err) {
+      console.warn('Public report DB error:', err.message);
+    }
+
+    if (!record) {
+      const evaluations = loadJSON(EVALUATIONS_FILE);
+      const found = evaluations.find(e => e.id === evalId);
+      if (found) {
+        record = {
+          ...found,
+          userId: undefined,
+          userEmail: undefined,
+          screens: Array.isArray(found.screens) ? found.screens.map(s => ({ ...s, screenshotBase64: undefined })) : [],
+        };
+      }
+    }
+
+    if (!record) {
+      return res.status(404).json({ error: 'Audit report not found.' });
+    }
+    return res.json({ success: true, evaluation: record });
+  } catch (err) {
+    console.error('Public Report Fetch Error:', err);
+    return res.status(500).json({ error: 'Failed to load public report.' });
+  }
+});
+
+app.post(['/api/user/evaluations/email', '/user/evaluations/email'], authUser, async (req, res) => {
+  try {
+    const { evaluationId, productName, targetUrl, overallScore, finalVerdict, seniorDesignerAdvice } = req.body;
+    const toEmail = req.userEmail;
+    if (!toEmail) {
+      return res.status(400).json({ error: 'No email address associated with your account.' });
+    }
+
+    const origin = req.headers.origin || 'https://www.ratemyux.com';
+    const reportUrl = evaluationId ? `${origin}/report/${evaluationId}` : `${origin}/dashboard`;
+
+    await smtpTransporter.sendMail({
+      from: `"Rate My UX" <${process.env.SMTP_USER || 'hello@ratemyux.com'}>`,
+      to: toEmail,
+      subject: `Your UX Audit Report: ${productName || targetUrl || 'Evaluation'} (${overallScore || 0}/100)`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;">
+          <h2 style="margin:0 0 8px;color:#6c5ce7;">Your Rate My UX Audit Summary</h2>
+          <p style="font-size:14px;color:#475569;margin:0 0 18px;">
+            Here are the headline results for <strong>${productName || targetUrl || 'your design'}</strong>:
+          </p>
+          <div style="padding:16px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:18px;text-align:center;">
+            <div style="font-size:32px;font-weight:800;color:#6c5ce7;">${overallScore || 0} / 100</div>
+            <div style="font-size:13px;font-weight:700;color:#0f172a;margin-top:4px;">Verdict: ${finalVerdict || 'Good'}</div>
+          </div>
+          ${seniorDesignerAdvice ? `<p style="font-size:14px;line-height:1.6;color:#334155;font-style:italic;background:#f1f5f9;padding:12px 16px;border-radius:8px;">"${seniorDesignerAdvice}"</p>` : ''}
+          <div style="text-align:center;margin:24px 0;">
+            <a href="${reportUrl}" style="display:inline-block;padding:12px 24px;background:#6c5ce7;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;">
+              View Full Interactive Report →
+            </a>
+          </div>
+          <p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:14px;">
+            Need help fixing the UX issues found in your audit? Visit <a href="https://devdesigns.net" style="color:#6c5ce7;font-weight:600;">DevDesigns.net</a>.
+          </p>
+        </div>
+      `,
+    });
+
+    return res.json({ success: true, message: `Report summary sent to ${toEmail}` });
+  } catch (err) {
+    console.error('Email Report Error:', err);
+    return res.status(500).json({ error: 'Unable to send report email right now.' });
   }
 });
 

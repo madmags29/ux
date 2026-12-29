@@ -256,6 +256,8 @@ export default function DashboardPage() {
                   {selectedEval?.id === item.id ? 'Hide Report' : '👁️ View Report'}
                 </button>
 
+                <ShareEvalButton id={item.id} />
+
                 <button
                   onClick={() => handleDownloadPDF(item)}
                   disabled={pdfLoadingId === item.id}
@@ -277,5 +279,26 @@ export default function DashboardPage() {
         </div>
       )}
     </div>
+  );
+}
+
+function ShareEvalButton({ id }) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => {
+    const shareUrl = `${window.location.origin}/report/${id}`;
+    navigator.clipboard.writeText(shareUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className="btn btn-secondary"
+      style={{ padding: '0.4rem 0.85rem', fontSize: '0.85rem' }}
+      title="Copy shareable report link"
+    >
+      {copied ? '✅ Copied' : '🔗 Share'}
+    </button>
   );
 }

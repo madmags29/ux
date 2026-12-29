@@ -22,6 +22,8 @@ const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const UxLawsPage = lazy(() => import('./pages/UxLawsPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+const PublicReportPage = lazy(() => import('./pages/PublicReportPage'));
+const ContrastCheckerPage = lazy(() => import('./pages/ContrastCheckerPage'));
 
 
 const HOME_FAQS = [
@@ -76,6 +78,10 @@ function EvaluatorPage() {
   const [authGateReason, setAuthGateReason] = useState('evaluate');
   const [pendingSubmit, setPendingSubmit] = useState(false);
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+  const [evaluationId, setEvaluationId] = useState(null);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [emailSending, setEmailSending] = useState(false);
+  const [emailStatus, setEmailStatus] = useState('');
   const abortRef = useRef(null);
 
   const resetEvaluationState = () => {
@@ -89,12 +95,58 @@ function EvaluatorPage() {
     setCurrentPreview(null);
     setPendingSubmit(false);
     setFeedbackSubmitted(false);
+    setEvaluationId(null);
+    setShareCopied(false);
+    setEmailSending(false);
+    setEmailStatus('');
   };
 
   const reset = () => {
     setUrl('');
     setFiles([]);
     resetEvaluationState();
+  };
+
+  const handleShareReport = () => {
+    if (!evaluationId) return;
+    const shareUrl = `${window.location.origin}/report/${evaluationId}`;
+    navigator.clipboard.writeText(shareUrl);
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 2500);
+  };
+
+  const handleEmailReport = async () => {
+    const tkn = token || localStorage.getItem('userToken') || '';
+    if (!tkn || emailSending) return;
+    setEmailSending(true);
+    setEmailStatus('');
+    try {
+      const API_URL = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${API_URL}/api/user/evaluations/email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${tkn}`,
+        },
+        body: JSON.stringify({
+          evaluationId,
+          productName: aggregate?.productName || screens[0]?.evaluation?.pageTitle || 'UX Evaluation',
+          targetUrl: url || 'Uploaded Screenshots',
+          overallScore: aggregate?.overallScore || screens[0]?.evaluation?.overallScore || 0,
+          finalVerdict: aggregate?.finalVerdict || screens[0]?.evaluation?.summary || '',
+          seniorDesignerAdvice: aggregate?.seniorDesignerAdvice || '',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Could not send email report');
+      }
+      setEmailStatus('✅ Summary emailed to your inbox!');
+    } catch (err) {
+      setEmailStatus(`⚠️ ${err.message || 'Email failed'}`);
+    } finally {
+      setEmailSending(false);
+    }
   };
 
   const [showLimitModal, setShowLimitModal] = useState(false);
@@ -160,7 +212,7 @@ function EvaluatorPage() {
     } else if (done && screens.length > 0 && freshToken) {
       try {
         const API_URL = import.meta.env.VITE_API_URL || '';
-        await fetch(`${API_URL}/api/user/evaluations/save`, {
+        const saveRes = await fetch(`${API_URL}/api/user/evaluations/save`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -173,6 +225,10 @@ function EvaluatorPage() {
             aggregate,
           }),
         });
+        const saveData = await saveRes.json();
+        if (saveData?.evaluation?.id) {
+          setEvaluationId(saveData.evaluation.id);
+        }
       } catch (err) {
         console.error('Failed to save report after sign-in:', err);
       }
@@ -222,7 +278,13 @@ function EvaluatorPage() {
       case 'screen': setScreens(prev => [...prev, event]); break;
       case 'screenshot_preview': setCurrentPreview(event.screenshotBase64); break;
       case 'aggregate': setAggregate(event.aggregate); break;
-      case 'done': setDone(true); setLoading(false); break;
+      case 'done':
+        if (event.evaluationId) {
+          setEvaluationId(event.evaluationId);
+        }
+        setDone(true);
+        setLoading(false);
+        break;
       case 'error': setError(event.message); setLoading(false); break;
       default: break;
     }
@@ -634,7 +696,17 @@ function EvaluatorPage() {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
               <h2 style={{ fontSize: '1.5rem' }}>{done ? `✅ ${screens.length} Screens Evaluated` : `⏳ Evaluating... (${screens.length} done)`}</h2>
-              <div style={{ display: 'flex', gap: '1rem' }}>
+              <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                {done && evaluationId && (
+                  <button className="btn" onClick={handleShareReport} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                    {shareCopied ? '✅ Link Copied!' : '🔗 Share Link'}
+                  </button>
+                )}
+                {done && token && (
+                  <button className="btn" onClick={handleEmailReport} disabled={emailSending} style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                    {emailSending ? 'Sending...' : '📧 Email Report'}
+                  </button>
+                )}
                 {done && (
                   <button className="btn" onClick={handleDownload} disabled={pdfLoading} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     {pdfLoading ? <><span className="spinner" style={{ width: 16, height: 16, borderWidth: 2 }}></span> Generating PDF...</> : '⬇ Download PDF Report'}
@@ -642,6 +714,11 @@ function EvaluatorPage() {
                 )}
                 {done && <button className="btn btn-primary" onClick={reset}>+ New Evaluation</button>}
               </div>
+              {emailStatus && (
+                <div style={{ width: '100%', fontSize: '0.88rem', color: emailStatus.startsWith('✅') ? '#10b981' : '#f59e0b', textAlign: 'right' }}>
+                  {emailStatus}
+                </div>
+              )}
             </div>
 
             {/* ── Save Report Banner for guests ── */}
@@ -764,6 +841,7 @@ function Footer() {
           <div>
             <p className="site-footer__heading">Resources</p>
             <Link to="/ux-laws">10 Laws of UX</Link>
+            <Link to="/contrast-checker">Contrast Checker</Link>
             <Link to="/blog">UX Blog &amp; Insights</Link>
             <Link to="/blog/how-to-conduct-ai-ux-audit-in-2026">AI Audit Guide</Link>
             <Link to="/blog/jakob-nielsen-10-heuristics-modern-web-examples">Nielsen Heuristics</Link>
@@ -808,6 +886,8 @@ function App() {
             <Route path="/terms" element={<div className="container"><TermsPage /></div>} />
             <Route path="/privacy" element={<div className="container"><PrivacyPage /></div>} />
             <Route path="/reset-password" element={<div className="container"><ResetPasswordPage /></div>} />
+            <Route path="/contrast-checker" element={<div className="container"><ContrastCheckerPage /></div>} />
+            <Route path="/report/:id" element={<div className="container"><PublicReportPage /></div>} />
             <Route path="/admin" element={<div className="container"><AdminPage /></div>} />
           </Routes>
         </Suspense>

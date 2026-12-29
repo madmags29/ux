@@ -59,6 +59,7 @@ Rate My UX helps product managers, UI/UX designers, developers, and founders ins
 
 ## Pricing Tiers
 
+- [WCAG Contrast & Color Psychology Checker](https://www.ratemyux.com/contrast-checker): Free WCAG 2.2 AA/AAA contrast ratio calculator with Color Psychology insights.
 - [Free Tier](https://www.ratemyux.com/plans): $0/month — 3 screen evaluations per month with full 11-dimension scoring, Nielsen checks, and PDF export.
 - [Pro Tier](https://www.ratemyux.com/plans): $29/month — Unlimited evaluations, up to 10 screens per audit, prioritized effort vs impact roadmap, and AI wireframes.
 - [Team Tier](https://www.ratemyux.com/plans): $79/month — 5 team seats, unlimited screens, white-label PDF reports, and custom heuristic criteria.

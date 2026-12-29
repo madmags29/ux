@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import AnimatedSection from '../components/AnimatedSection';
 import SEO from '../components/SEO';
@@ -152,6 +152,7 @@ export default function BlogPostPage() {
 
   return (
     <div className="blog-post-page" style={{ paddingBottom: '5rem' }}>
+      <ReadingProgressBar />
       <SEO
         title={`${post.title} | Rate My UX Blog`}
         description={post.excerpt}
@@ -925,6 +926,51 @@ export default function BlogPostPage() {
           </section>
         )}
       </div>
+    </div>
+  );
+}
+
+function ReadingProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setProgress(0);
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      setProgress(pct);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '3px',
+        zIndex: 9999,
+        background: 'transparent',
+        pointerEvents: 'none',
+      }}
+    >
+      <div
+        style={{
+          height: '100%',
+          width: `${progress}%`,
+          background: 'linear-gradient(90deg, var(--accent-cyan, #00f0ff), var(--accent-purple, #8b5cf6))',
+          transition: 'width 0.1s linear',
+        }}
+      />
     </div>
   );
 }
