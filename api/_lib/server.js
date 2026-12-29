@@ -11,6 +11,7 @@ import { connectDB } from './db.js';
 import Evaluation from './models/Evaluation.js';
 import Contact from './models/Contact.js';
 import User from './models/User.js';
+import Feedback from './models/Feedback.js';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { OAuth2Client } from 'google-auth-library';
@@ -50,6 +51,7 @@ app.use('/screenshots', express.static(screenshotsDir));
 const EVALUATIONS_FILE = path.join(dataDir, 'evaluations.json');
 const CONTACTS_FILE = path.join(dataDir, 'contacts.json');
 const USERS_FILE = path.join(dataDir, 'users.json');
+const FEEDBACK_FILE = path.join(dataDir, 'feedback.json');
 
 const loadJSON = (filepath) => {
   try {
@@ -1282,6 +1284,86 @@ app.delete(['/api/admin/users/:id', '/admin/users/:id'], authAdmin, async (req, 
     res.json({ success: true, message: 'User deleted' });
   } catch (err) {
     res.status(500).json({ error: 'Failed to delete user' });
+  }
+});
+
+// ─── Report Feedback Endpoints ────────────────────────────────────────────────
+app.post(['/api/feedback', '/feedback'], async (req, res) => {
+  try {
+    const { rating, comment, tags, targetUrl, productName, overallScore } = req.body;
+    const numericRating = Number(rating);
+    if (!numericRating || numericRating < 1 || numericRating > 5) {
+      return res.status(400).json({ error: 'Please select a star rating between 1 and 5.' });
+    }
+    if (!comment || String(comment).trim().length < 3) {
+      return res.status(400).json({ error: 'Please share a brief comment about your report.' });
+    }
+
+    const userPayload = getUserFromReq(req);
+    const feedbackRecord = {
+      id: 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      userId: userPayload?.id || null,
+      userEmail: userPayload?.email ? userPayload.email.toLowerCase().trim() : null,
+      userName: userPayload?.name || 'Guest',
+      targetUrl: targetUrl || '',
+      productName: productName || 'UX Evaluation',
+      overallScore: Number(overallScore) || 0,
+      rating: numericRating,
+      tags: Array.isArray(tags) ? tags : [],
+      comment: String(comment).trim(),
+      timestamp: new Date().toISOString(),
+    };
+
+    try {
+      const db = await connectDB();
+      if (db) {
+        await Feedback.create(feedbackRecord);
+        return res.json({ success: true, feedback: feedbackRecord });
+      }
+    } catch (err) {
+      console.warn('MongoDB feedback save error, using local fallback:', err.message);
+    }
+
+    const list = loadJSON(FEEDBACK_FILE);
+    list.unshift(feedbackRecord);
+    saveJSON(FEEDBACK_FILE, list);
+    return res.json({ success: true, feedback: feedbackRecord });
+  } catch (err) {
+    console.error('Feedback Submit Error:', err);
+    return res.status(500).json({ error: 'Failed to save feedback.' });
+  }
+});
+
+app.get(['/api/admin/feedback', '/admin/feedback'], authAdmin, async (req, res) => {
+  try {
+    const db = await connectDB();
+    if (db) {
+      const feedback = await Feedback.find().sort({ createdAt: -1 }).lean();
+      return res.json({ success: true, count: feedback.length, feedback });
+    }
+  } catch (err) {
+    console.error('MongoDB feedback fetch error:', err);
+  }
+  const feedback = loadJSON(FEEDBACK_FILE);
+  return res.json({ success: true, count: feedback.length, feedback });
+});
+
+app.delete(['/api/admin/feedback/:id', '/admin/feedback/:id'], authAdmin, async (req, res) => {
+  try {
+    try {
+      const db = await connectDB();
+      if (db) {
+        await Feedback.deleteOne({ id: req.params.id });
+      }
+    } catch (err) {
+      console.error('MongoDB feedback delete error:', err);
+    }
+    let list = loadJSON(FEEDBACK_FILE);
+    list = list.filter(f => f.id !== req.params.id);
+    saveJSON(FEEDBACK_FILE, list);
+    return res.json({ success: true, message: 'Feedback deleted' });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to delete feedback' });
   }
 });
 

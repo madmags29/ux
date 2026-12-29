@@ -9,6 +9,7 @@ import './index.css';
 
 const MultiReport = lazy(() => import('./components/MultiReport'));
 const AuthModal = lazy(() => import('./components/AuthModal'));
+const FeedbackModal = lazy(() => import('./components/FeedbackModal'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PlansPage = lazy(() => import('./pages/PlansPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
@@ -74,6 +75,7 @@ function EvaluatorPage() {
   const [showAuthGate, setShowAuthGate] = useState(false);
   const [authGateReason, setAuthGateReason] = useState('evaluate');
   const [pendingSubmit, setPendingSubmit] = useState(false);
+  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
   const abortRef = useRef(null);
 
   const resetEvaluationState = () => {
@@ -86,6 +88,7 @@ function EvaluatorPage() {
     setDone(false);
     setCurrentPreview(null);
     setPendingSubmit(false);
+    setFeedbackSubmitted(false);
   };
 
   const reset = () => {
@@ -261,6 +264,20 @@ function EvaluatorPage() {
             onClose={() => { setShowAuthGate(false); setPendingSubmit(false); }}
             onSuccess={handleAuthSuccess}
             gateReason={authGateReason}
+          />
+        </Suspense>
+      )}
+
+      {/* Mandatory Report Feedback Modal */}
+      {done && screens.length > 0 && !feedbackSubmitted && (
+        <Suspense fallback={null}>
+          <FeedbackModal
+            isOpen={true}
+            token={token}
+            targetUrl={url || 'Uploaded Screenshots'}
+            productName={aggregate?.productName || screens[0]?.evaluation?.pageTitle || 'UX Evaluation'}
+            overallScore={aggregate?.overallScore || screens[0]?.evaluation?.overallScore || 0}
+            onSubmitted={() => setFeedbackSubmitted(true)}
           />
         </Suspense>
       )}

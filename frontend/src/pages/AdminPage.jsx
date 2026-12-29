@@ -10,6 +10,7 @@ export default function AdminPage() {
   const [evaluations, setEvaluations] = useState([]);
   const [contacts, setContacts] = useState([]);
   const [users, setUsers] = useState([]);
+  const [feedback, setFeedback] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('newest');
@@ -70,22 +71,26 @@ export default function AdminPage() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const [evalRes, contactRes, userRes] = await Promise.all([
+        const [evalRes, contactRes, userRes, fbRes] = await Promise.all([
           fetch(`${API_URL}/api/admin/evaluations`, { headers: { Authorization: `Bearer ${token}` } }),
           fetch(`${API_URL}/api/admin/contacts`, { headers: { Authorization: `Bearer ${token}` } }),
           fetch(`${API_URL}/api/admin/users`, { headers: { Authorization: `Bearer ${token}` } }),
+          fetch(`${API_URL}/api/admin/feedback`, { headers: { Authorization: `Bearer ${token}` } }),
         ]);
         let evalData = {};
         let contactData = {};
         let userData = {};
+        let fbData = {};
         try { evalData = await evalRes.json(); } catch (err) { console.warn('Invalid eval JSON response:', err); }
         try { contactData = await contactRes.json(); } catch (err) { console.warn('Invalid contact JSON response:', err); }
         try { userData = await userRes.json(); } catch (err) { console.warn('Invalid user JSON response:', err); }
+        try { fbData = await fbRes.json(); } catch (err) { console.warn('Invalid feedback JSON response:', err); }
 
         if (isMounted) {
           if (evalRes.ok) setEvaluations(evalData.evaluations || []);
           if (contactRes.ok) setContacts(contactData.contacts || []);
           if (userRes.ok) setUsers(userData.users || []);
+          if (fbRes.ok) setFeedback(fbData.feedback || []);
         }
       } catch (err) {
         console.error('Failed to fetch admin data:', err);
@@ -271,13 +276,47 @@ export default function AdminPage() {
     ? Math.round(evaluations.reduce((acc, curr) => acc + (curr.overallScore || 0), 0) / evaluations.length)
     : 0;
 
-  const currentList = activeTab === 'evaluations' ? filteredEvals : activeTab === 'users' ? filteredUsers : filteredContacts;
+  const deleteFeedback = async (id) => {
+    if (!confirm('Delete this feedback entry?')) return;
+    try {
+      await fetch(`${API_URL}/api/admin/feedback/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setFeedback(prev => prev.filter(f => f.id !== id));
+      showToast('Feedback deleted');
+    } catch (err) {
+      showToast('Delete failed: ' + (err.message || 'Error'));
+    }
+  };
+
+  const filteredFeedback = useMemo(() => {
+    const q = search.toLowerCase().trim();
+    const list = feedback.filter(f =>
+      !q ||
+      (f.userName || '').toLowerCase().includes(q) ||
+      (f.userEmail || '').toLowerCase().includes(q) ||
+      (f.productName || '').toLowerCase().includes(q) ||
+      (f.comment || '').toLowerCase().includes(q)
+    );
+    list.sort((a, b) => new Date(b.createdAt || b.timestamp) - new Date(a.createdAt || a.timestamp));
+    return list;
+  }, [feedback, search]);
+
+  const currentList = activeTab === 'evaluations'
+    ? filteredEvals
+    : activeTab === 'users'
+    ? filteredUsers
+    : activeTab === 'feedback'
+    ? filteredFeedback
+    : filteredContacts;
   const totalPages = Math.max(1, Math.ceil(currentList.length / pageSize));
   const safePage = Math.min(currentPage, totalPages);
   const startIdx = (safePage - 1) * pageSize;
   const paginatedEvals = filteredEvals.slice(startIdx, startIdx + pageSize);
   const paginatedUsers = filteredUsers.slice(startIdx, startIdx + pageSize);
   const paginatedContacts = filteredContacts.slice(startIdx, startIdx + pageSize);
+  const paginatedFeedback = filteredFeedback.slice(startIdx, startIdx + pageSize);
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -554,6 +593,13 @@ export default function AdminPage() {
               style={{ padding: '0.6rem 1.25rem', border: 'none', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontWeight: 600, fontSize: '0.88rem' }}
             >
               ✉️ Contact Inquiries ({contacts.length})
+            </button>
+            <button
+              onClick={() => handleTabChange('feedback')}
+              className={`tab-btn ${activeTab === 'feedback' ? 'active' : ''}`}
+              style={{ padding: '0.6rem 1.25rem', border: 'none', borderRadius: 'var(--radius-sm)', cursor: 'pointer', fontWeight: 600, fontSize: '0.88rem' }}
+            >
+              ⭐ Report Feedback ({feedback.length})
             </button>
           </div>
 
@@ -936,6 +982,90 @@ export default function AdminPage() {
             </div>
           )}
           {renderPagination(filteredContacts.length)}
+        </div>
+      )}
+
+      {/* ─── REPORT FEEDBACK TAB (TABLE) ─── */}
+      {!loading && activeTab === 'feedback' && (
+        <div className="glass-panel" style={{ overflow: 'hidden' }}>
+          {filteredFeedback.length === 0 ? (
+            <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-tertiary)' }}>
+              No report feedback found{search ? ` matching "${search}"` : ''}.
+            </div>
+          ) : (
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.88rem' }}>
+                <thead>
+                  <tr style={{ background: 'rgba(255,255,255,0.03)', borderBottom: '1px solid var(--glass-border)', color: 'var(--text-tertiary)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <th style={{ padding: '0.9rem 1rem' }}>User</th>
+                    <th style={{ padding: '0.9rem 1rem' }}>Rating</th>
+                    <th style={{ padding: '0.9rem 1rem' }}>Report &amp; Feedback</th>
+                    <th style={{ padding: '0.9rem 1rem' }}>Date</th>
+                    <th style={{ padding: '0.9rem 1rem', textAlign: 'right' }}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paginatedFeedback.map((f) => {
+                    const fbDate = new Date(f.createdAt || f.timestamp).toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    });
+
+                    return (
+                      <tr key={f.id} style={{ borderBottom: '1px solid var(--glass-border)', verticalAlign: 'top' }}>
+                        <td style={{ padding: '0.9rem 1rem', minWidth: '160px' }}>
+                          <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{f.userName || 'Guest'}</div>
+                          {f.userEmail && (
+                            <div style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)' }}>{f.userEmail}</div>
+                          )}
+                        </td>
+                        <td style={{ padding: '0.9rem 1rem', whiteSpace: 'nowrap' }}>
+                          <span style={{ color: '#f59e0b', fontWeight: 700, fontSize: '0.95rem' }}>
+                            {'★'.repeat(f.rating)}{'☆'.repeat(Math.max(0, 5 - f.rating))}
+                          </span>
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>{f.rating}/5</div>
+                        </td>
+                        <td style={{ padding: '0.9rem 1rem', maxWidth: '420px' }}>
+                          <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.25rem' }}>
+                            {f.productName || f.targetUrl || 'UX Evaluation'} {f.overallScore ? `(${f.overallScore}/100)` : ''}
+                          </div>
+                          {f.tags?.length > 0 && (
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '0.35rem' }}>
+                              {f.tags.map((t) => (
+                                <span key={t} style={{ fontSize: '0.7rem', padding: '0.12rem 0.45rem', borderRadius: '10px', background: 'rgba(108,92,231,0.12)', color: '#a855f7' }}>
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+                            {f.comment}
+                          </div>
+                        </td>
+                        <td style={{ padding: '0.9rem 1rem', color: 'var(--text-tertiary)', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>
+                          {fbDate}
+                        </td>
+                        <td style={{ padding: '0.9rem 1rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                          <button
+                            onClick={() => deleteFeedback(f.id)}
+                            className="btn btn-secondary"
+                            style={{ padding: '0.35rem 0.65rem', fontSize: '0.78rem', color: '#ef4444' }}
+                            title="Delete feedback"
+                          >
+                            🗑️
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {renderPagination(filteredFeedback.length)}
         </div>
       )}
     </div>
