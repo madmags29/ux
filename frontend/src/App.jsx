@@ -20,6 +20,7 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const UxLawsPage = lazy(() => import('./pages/UxLawsPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 
 
 const HOME_FAQS = [
@@ -789,6 +790,7 @@ function App() {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/terms" element={<div className="container"><TermsPage /></div>} />
             <Route path="/privacy" element={<div className="container"><PrivacyPage /></div>} />
+            <Route path="/reset-password" element={<div className="container"><ResetPasswordPage /></div>} />
             <Route path="/admin" element={<div className="container"><AdminPage /></div>} />
           </Routes>
         </Suspense>

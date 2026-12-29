@@ -253,6 +253,127 @@ app.post(['/api/auth/login', '/auth/login'], async (req, res) => {
   }
 });
 
+app.post(['/api/auth/forgot-password', '/auth/forgot-password'], async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    const cleanEmail = email.trim().toLowerCase();
+    const user = await findUserByEmail(cleanEmail);
+
+    if (!user) {
+      return res.json({
+        success: true,
+        resetSessionToken: '',
+        message: 'If an account exists for that email, a reset code and link have been sent.',
+      });
+    }
+
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const codeHash = await bcrypt.hash(code, 8);
+    const codeSessionToken = jwt.sign(
+      { email: cleanEmail, purpose: 'password-reset-code', codeHash },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+    const linkToken = jwt.sign(
+      { email: cleanEmail, purpose: 'password-reset-link' },
+      JWT_SECRET,
+      { expiresIn: '15m' }
+    );
+    const origin = req.headers.origin || 'https://www.ratemyux.com';
+    const resetUrl = `${origin}/reset-password?token=${encodeURIComponent(linkToken)}`;
+
+    try {
+      await smtpTransporter.sendMail({
+        from: `"Rate My UX" <${process.env.SMTP_USER || 'hello@ratemyux.com'}>`,
+        to: cleanEmail,
+        subject: 'Reset your Rate My UX password',
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;">
+            <h2 style="margin:0 0 12px;color:#6c5ce7;">Reset Your Password</h2>
+            <p style="font-size:14px;line-height:1.6;color:#475569;">
+              Hi ${user.name || 'there'},<br/>
+              We received a request to reset your Rate My UX password. Use the 6-digit verification code below or click the button to set a new password (valid for 15 minutes):
+            </p>
+            <div style="margin:20px 0;padding:16px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;text-align:center;">
+              <span style="font-size:28px;font-weight:800;letter-spacing:6px;color:#0f172a;">${code}</span>
+            </div>
+            <div style="text-align:center;margin:20px 0;">
+              <a href="${resetUrl}" style="display:inline-block;padding:12px 24px;background:#6c5ce7;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px;">
+                Reset Password →
+              </a>
+            </div>
+            <p style="font-size:12px;color:#94a3b8;margin-top:20px;">
+              If you did not request this password reset, you can safely ignore this email.
+            </p>
+          </div>
+        `,
+      });
+    } catch (mailErr) {
+      console.error('Forgot Password Email Error:', mailErr.message);
+      return res.status(500).json({ error: 'Unable to send reset email right now. Please try again later.' });
+    }
+
+    return res.json({
+      success: true,
+      resetSessionToken: codeSessionToken,
+      message: 'A 6-digit reset code and link have been sent to your email.',
+    });
+  } catch (err) {
+    console.error('Forgot Password Error:', err);
+    return res.status(500).json({ error: 'Server error processing password reset request.' });
+  }
+});
+
+app.post(['/api/auth/reset-password', '/auth/reset-password'], async (req, res) => {
+  try {
+    const { token, code, newPassword } = req.body;
+    if (!token) {
+      return res.status(400).json({ error: 'Reset token is missing or expired. Please request a new reset.' });
+    }
+    if (!newPassword || newPassword.length < 6) {
+      return res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(token, JWT_SECRET);
+    } catch {
+      return res.status(400).json({ error: 'Reset link or code has expired. Please request a new one.' });
+    }
+
+    if (decoded.purpose === 'password-reset-code') {
+      if (!code) {
+        return res.status(400).json({ error: 'Please enter the 6-digit verification code from your email.' });
+      }
+      const isCodeValid = await bcrypt.compare(String(code).trim(), decoded.codeHash);
+      if (!isCodeValid) {
+        return res.status(400).json({ error: 'Invalid 6-digit verification code.' });
+      }
+    } else if (decoded.purpose !== 'password-reset-link') {
+      return res.status(400).json({ error: 'Invalid reset token.' });
+    }
+
+    const user = await findUserByEmail(decoded.email);
+    if (!user) {
+      return res.status(404).json({ error: 'User account not found.' });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await saveUserRecord(user);
+
+    return res.json({
+      success: true,
+      message: 'Your password has been reset successfully. You can now sign in.',
+    });
+  } catch (err) {
+    console.error('Reset Password Error:', err);
+    return res.status(500).json({ error: 'Server error resetting password.' });
+  }
+});
+
 app.post(['/api/auth/google', '/auth/google'], async (req, res) => {
   try {
     const { credential, googleId, email, name, avatar } = req.body;

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'login' }) {
   const { login, register, loginWithGoogle } = useAuth();
@@ -11,8 +12,13 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [resetStep, setResetStep] = useState('request'); // 'request' | 'verify'
+  const [resetSessionToken, setResetSessionToken] = useState('');
+  const [resetCode, setResetCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const googleBtnRef = useRef(null);
   const googleInitialized = useRef(false);
 
@@ -102,15 +108,49 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
     setSubmitting(true);
     try {
       if (tab === 'login') {
         await login(email, password);
-      } else {
+        if (onSuccess) onSuccess();
+        else onClose();
+      } else if (tab === 'register') {
         await register(name, email, password);
+        if (onSuccess) onSuccess();
+        else onClose();
+      } else if (tab === 'forgot') {
+        if (resetStep === 'request') {
+          const res = await fetch(`${API_URL}/api/auth/forgot-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to send reset code.');
+          setResetSessionToken(data.resetSessionToken || '');
+          setResetStep('verify');
+          setSuccessMsg(data.message || 'Check your email for the 6-digit reset code or link.');
+        } else {
+          const res = await fetch(`${API_URL}/api/auth/reset-password`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: resetSessionToken,
+              code: resetCode,
+              newPassword,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Failed to reset password.');
+          setTab('login');
+          setResetStep('request');
+          setResetCode('');
+          setNewPassword('');
+          setPassword('');
+          setSuccessMsg(data.message || 'Password reset! You can now sign in.');
+        }
       }
-      if (onSuccess) onSuccess();
-      else onClose();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -409,100 +449,123 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
 
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-          <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>👋</div>
+          <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{tab === 'forgot' ? '🔑' : '👋'}</div>
           <h2 className="auth-modal-title">
-            {tab === 'login' ? 'Welcome Back' : 'Create Your Account'}
+            {tab === 'login' ? 'Welcome Back' : tab === 'register' ? 'Create Your Account' : 'Reset Your Password'}
           </h2>
           <p className="auth-modal-subtitle">
-            {tab === 'login' ? 'Sign in to view your UX audit history' : 'Register to save and track all your evaluations'}
+            {tab === 'login'
+              ? 'Sign in to view your UX audit history'
+              : tab === 'register'
+              ? 'Register to save and track all your evaluations'
+              : resetStep === 'request'
+              ? 'Enter your email and we will send a 6-digit code & reset link'
+              : 'Enter the 6-digit code from your email and choose a new password'}
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="auth-tabs-wrap">
-          {['login', 'register'].map((t) => (
-            <button
-              key={t}
-              onClick={() => { setTab(t); setError(''); }}
-              className={`auth-tab-btn ${tab === t ? 'active' : ''}`}
-            >
-              {t === 'login' ? 'Sign In' : 'Register'}
-            </button>
-          ))}
-        </div>
+        {tab !== 'forgot' && (
+          <div className="auth-tabs-wrap">
+            {['login', 'register'].map((t) => (
+              <button
+                key={t}
+                onClick={() => { setTab(t); setError(''); setSuccessMsg(''); }}
+                className={`auth-tab-btn ${tab === t ? 'active' : ''}`}
+              >
+                {t === 'login' ? 'Sign In' : 'Register'}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Official Google Sign-In Button */}
-        <div style={{ marginBottom: '1.25rem' }}>
-          {GOOGLE_CLIENT_ID ? (
-            <div style={{ position: 'relative' }}>
-              {/* Container for Google's official rendered button */}
-              <div
-                ref={googleBtnRef}
-                id="google-signin-btn"
-                style={{
-                  width: '100%',
-                  borderRadius: '10px',
-                  overflow: 'hidden',
-                  minHeight: '44px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              />
-              {(googleLoading) && (
-                <div style={{
-                  position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)',
-                  borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: '#fff', fontSize: '0.875rem', fontWeight: 600,
-                }}>
-                  Signing in with Google...
+        {tab !== 'forgot' && (
+          <>
+            <div style={{ marginBottom: '1.25rem' }}>
+              {GOOGLE_CLIENT_ID ? (
+                <div style={{ position: 'relative' }}>
+                  {/* Container for Google's official rendered button */}
+                  <div
+                    ref={googleBtnRef}
+                    id="google-signin-btn"
+                    style={{
+                      width: '100%',
+                      borderRadius: '10px',
+                      overflow: 'hidden',
+                      minHeight: '44px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  />
+                  {(googleLoading) && (
+                    <div style={{
+                      position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)',
+                      borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      color: '#fff', fontSize: '0.875rem', fontWeight: 600,
+                    }}>
+                      Signing in with Google...
+                    </div>
+                  )}
                 </div>
+              ) : (
+                // Fallback if no client ID configured
+                <button
+                  onClick={() => {
+                    const gEmail = prompt('Enter your Gmail address:');
+                    if (!gEmail) return;
+                    setGoogleLoading(true);
+                    loginWithGoogle({ email: gEmail.trim().toLowerCase(), name: gEmail.split('@')[0], avatar: '' })
+                      .then(() => onClose())
+                      .catch((err) => setError(err.message))
+                      .finally(() => setGoogleLoading(false));
+                  }}
+                  disabled={googleLoading}
+                  className="auth-fallback-google-btn"
+                >
+                  <GoogleIcon /> {googleLoading ? 'Signing in...' : 'Continue with Google'}
+                </button>
               )}
+              <p className="auth-google-note">
+                ℹ️ Note: Google Sign-In logs in on behalf of <strong>Weekend Travellers</strong>.
+              </p>
             </div>
-          ) : (
-            // Fallback if no client ID configured
-            <button
-              onClick={() => {
-                const gEmail = prompt('Enter your Gmail address:');
-                if (!gEmail) return;
-                setGoogleLoading(true);
-                loginWithGoogle({ email: gEmail.trim().toLowerCase(), name: gEmail.split('@')[0], avatar: '' })
-                  .then(() => onClose())
-                  .catch((err) => setError(err.message))
-                  .finally(() => setGoogleLoading(false));
-              }}
-              disabled={googleLoading}
-              className="auth-fallback-google-btn"
-            >
-              <GoogleIcon /> {googleLoading ? 'Signing in...' : 'Continue with Google'}
-            </button>
-          )}
-          <p className="auth-google-note">
-            ℹ️ Note: Google Sign-In logs in on behalf of <strong>Weekend Travellers</strong>.
-          </p>
-        </div>
 
-        {/* Divider */}
-        <div style={{ display: 'flex', alignItems: 'center', margin: '1.25rem 0', gap: '0.75rem' }}>
-          <div className="auth-divider-line" />
-          <span className="auth-divider-text">
-            or with email
-          </span>
-          <div className="auth-divider-line" />
-        </div>
+            {/* Divider */}
+            <div style={{ display: 'flex', alignItems: 'center', margin: '1.25rem 0', gap: '0.75rem' }}>
+              <div className="auth-divider-line" />
+              <span className="auth-divider-text">
+                or with email
+              </span>
+              <div className="auth-divider-line" />
+            </div>
+          </>
+        )}
+
+        {/* Success Message */}
+        {successMsg && (
+          <div style={{
+            padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1rem',
+            background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.3)',
+            color: '#10b981', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem',
+          }}>
+            <span>✅</span> {successMsg}
+          </div>
+        )}
 
         {/* Error Message */}
         {error && (
           <div style={{
             padding: '0.75rem 1rem', borderRadius: '8px', marginBottom: '1rem',
             background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.3)',
-            color: '#f87171', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem',
+            color: '#ef4444', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '0.5rem',
           }}>
             <span>⚠️</span> {error}
           </div>
         )}
 
-        {/* Email/Password Form */}
+        {/* Email/Password / Forgot Password Form */}
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {tab === 'register' && (
             <div>
@@ -520,44 +583,112 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
             </div>
           )}
 
-          <div>
-            <label className="auth-label">
-              Email Address
-            </label>
-            <input
-              type="email"
-              className="auth-input"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div>
-            <label className="auth-label">
-              Password
-            </label>
-            <div style={{ position: 'relative' }}>
+          {!(tab === 'forgot' && resetStep === 'verify') && (
+            <div>
+              <label className="auth-label">
+                Email Address
+              </label>
               <input
-                type={showPass ? 'text' : 'password'}
+                type="email"
                 className="auth-input"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
-                style={{ paddingRight: '3rem' }}
               />
-              <button
-                type="button"
-                onClick={() => setShowPass(v => !v)}
-                className="auth-eye-btn"
-                aria-label="Toggle password visibility"
-              >
-                {showPass ? '🙈' : '👁️'}
-              </button>
             </div>
-          </div>
+          )}
+
+          {tab === 'forgot' && resetStep === 'verify' && (
+            <>
+              <div>
+                <label className="auth-label">
+                  6-Digit Verification Code
+                </label>
+                <input
+                  type="text"
+                  className="auth-input"
+                  placeholder="123456"
+                  value={resetCode}
+                  onChange={(e) => setResetCode(e.target.value)}
+                  maxLength={6}
+                  required
+                  style={{ letterSpacing: '0.2em', fontWeight: 700, textAlign: 'center' }}
+                />
+              </div>
+              <div>
+                <label className="auth-label">
+                  New Password
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type={showPass ? 'text' : 'password'}
+                    className="auth-input"
+                    placeholder="Minimum 6 characters"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    minLength={6}
+                    required
+                    style={{ paddingRight: '3rem' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass(v => !v)}
+                    className="auth-eye-btn"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPass ? '🙈' : '👁️'}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {tab !== 'forgot' && (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                <label className="auth-label" style={{ marginBottom: 0 }}>
+                  Password
+                </label>
+                {tab === 'login' && (
+                  <button
+                    type="button"
+                    onClick={() => { setTab('forgot'); setResetStep('request'); setError(''); setSuccessMsg(''); }}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      padding: 0,
+                      color: '#6c5ce7',
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Forgot password?
+                  </button>
+                )}
+              </div>
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  className="auth-input"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  style={{ paddingRight: '3rem' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass(v => !v)}
+                  className="auth-eye-btn"
+                  aria-label="Toggle password visibility"
+                >
+                  {showPass ? '🙈' : '👁️'}
+                </button>
+              </div>
+            </div>
+          )}
 
           <button
             type="submit"
@@ -573,8 +704,34 @@ export default function AuthModal({ isOpen, onClose, onSuccess, initialTab = 'lo
               marginTop: '0.25rem',
             }}
           >
-            {submitting ? 'Please wait...' : tab === 'login' ? '→ Sign In' : '→ Create Account'}
+            {submitting
+              ? 'Please wait...'
+              : tab === 'login'
+              ? '→ Sign In'
+              : tab === 'register'
+              ? '→ Create Account'
+              : resetStep === 'request'
+              ? '→ Send Reset Code & Link'
+              : '→ Save New Password'}
           </button>
+
+          {tab === 'forgot' && (
+            <button
+              type="button"
+              onClick={() => { setTab('login'); setResetStep('request'); setError(''); setSuccessMsg(''); }}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#64748b',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                marginTop: '0.25rem',
+              }}
+            >
+              ← Back to Sign In
+            </button>
+          )}
         </form>
 
         <p className="auth-footer-text">
